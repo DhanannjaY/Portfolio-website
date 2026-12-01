@@ -43,6 +43,22 @@ html {
   scroll-padding-top: calc(var(--nav-h) + 16px);
 }
 
+section[id] {
+  scroll-margin-top: calc(var(--nav-h) + 8px);
+}
+
+#sprogress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+  width: 100%;
+  height: 2px;
+  background: var(--crimson);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
 body {
   margin: 0;
   min-width: 320px;
@@ -130,6 +146,10 @@ header {
 
 #nav.nav-hidden {
   transform: translateY(-100%);
+}
+
+#nav:focus-within {
+  transform: translateY(0);
 }
 
 .nav-logo,
@@ -309,6 +329,7 @@ header {
 }
 
 .mm-foot a {
+  position: relative;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -619,15 +640,39 @@ section:not(.hero) {
 .about-cv,
 .project-links a,
 .project-row > a {
+  position: relative;
   display: inline-flex;
   min-height: 44px;
   align-items: center;
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--crimson);
-  text-underline-offset: 5px;
+  text-decoration: none;
+}
+
+.about-cv::after,
+.project-links a::after,
+.project-row > a::after,
+.fi-right a::after,
+.mm-foot a::after {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  left: 0;
+  height: 1px;
+  background: var(--crimson);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+
+.about-cv:hover::after,
+.project-links a:hover::after,
+.project-row > a:hover::after,
+.fi-right a:hover::after,
+.mm-foot a:hover::after {
+  transform: scaleX(1);
 }
 
 .about-cv:hover,
@@ -1086,14 +1131,12 @@ section:not(.hero) {
 }
 
 .fi-right a {
+  position: relative;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   color: var(--cream);
   font-size: 14px;
-  text-decoration: underline;
-  text-decoration-color: var(--crimson);
-  text-underline-offset: 5px;
 }
 
 .fi-right a:hover {
@@ -1144,6 +1187,22 @@ section:not(.hero) {
 .toast.show {
   opacity: 1;
   transform: translateX(0);
+}
+
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+html.js .chart-preview .chart-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
 }
 
 @media (max-width: 960px) {

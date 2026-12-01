@@ -1,5 +1,7 @@
 'use strict';
 
+document.documentElement.classList.add('js');
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const themeButton = document.getElementById('theme-btn');
 const mobileMenu = document.getElementById('mob-menu');
@@ -27,6 +29,126 @@ if (themeButton) {
     const isDark = document.body.classList.toggle('dark');
     themeButton.setAttribute('aria-pressed', String(isDark));
   });
+}
+
+const gsapAvailable = window.gsap && window.ScrollTrigger;
+if (!reducedMotion && gsapAvailable) {
+  gsap.registerPlugin(ScrollTrigger);
+  const lenis = window.Lenis
+    ? new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false, anchors: true })
+    : null;
+
+  if (lenis) {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  const heroItems = document.querySelectorAll(
+    '.hero-eyebrow, .hero-title .ht-line, .hero-sub, .hero-actions, .hero-stat-stack'
+  );
+  gsap.fromTo(heroItems, { y: 24, autoAlpha: 0 }, {
+    y: 0,
+    autoAlpha: 1,
+    duration: 0.65,
+    stagger: 0.08,
+    ease: 'power3.out'
+  });
+
+  document.querySelectorAll('section:not(.hero) [data-reveal]:not(.project-row)').forEach((element) => {
+    gsap.fromTo(element, { y: 24, autoAlpha: 0 }, {
+      y: 0,
+      autoAlpha: 1,
+      duration: 0.65,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: element,
+        start: 'top 85%',
+        once: true
+      }
+    });
+  });
+
+  const projectList = document.querySelector('.project-list');
+  if (projectList) {
+    gsap.fromTo(projectList.querySelectorAll('.project-row'), { y: 24, autoAlpha: 0 }, {
+      y: 0,
+      autoAlpha: 1,
+      duration: 0.65,
+      stagger: 0.06,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: projectList, start: 'top 85%', once: true }
+    });
+  }
+
+  const chart = document.querySelector('.chart-preview');
+  if (chart) {
+    gsap.fromTo(chart.querySelectorAll('.chart-bar'), { scaleY: 0 }, {
+      scaleY: 1,
+      duration: 0.65,
+      stagger: 0.06,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: chart, start: 'top 85%', once: true }
+    });
+  }
+
+  const progress = document.getElementById('sprogress');
+  if (progress) {
+    gsap.to(progress, {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: document.documentElement,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: true
+      }
+    });
+  }
+
+  document.querySelectorAll('section[id]').forEach((section) => {
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top center',
+      end: 'bottom center',
+      onToggle: ({ isActive }) => {
+        if (!isActive) return;
+        document.querySelectorAll('.nl[data-s]').forEach((link) => {
+          link.classList.toggle('active', link.dataset.s === section.id);
+        });
+      }
+    });
+  });
+
+  let previousScroll = 0;
+  const updateNavigation = (scroll) => {
+    const navigation = document.getElementById('nav');
+    if (!navigation) return;
+    if (scroll < 40 || scroll < previousScroll) {
+      navigation.classList.remove('nav-hidden');
+    } else if (scroll > previousScroll) {
+      navigation.classList.add('nav-hidden');
+    }
+    previousScroll = scroll;
+  };
+
+  if (lenis) {
+    lenis.on('scroll', ({ scroll }) => updateNavigation(scroll));
+  } else {
+    window.addEventListener('scroll', () => updateNavigation(window.scrollY), { passive: true });
+  }
+} else if (!reducedMotion && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+} else {
+  document.querySelectorAll('[data-reveal]').forEach((element) => element.classList.add('is-visible'));
 }
 
 if (mobileMenu && menuButton) {
