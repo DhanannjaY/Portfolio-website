@@ -1,7 +1,5 @@
 'use strict';
 
-document.documentElement.classList.add('js');
-
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const themeButton = document.getElementById('theme-btn');
 const mobileMenu = document.getElementById('mob-menu');
@@ -31,8 +29,26 @@ if (themeButton) {
   });
 }
 
-const gsapAvailable = window.gsap && window.ScrollTrigger;
-if (!reducedMotion && gsapAvailable) {
+function revealWithObserver() {
+  document.documentElement.classList.add('js');
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('[data-reveal]').forEach((element) => element.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+}
+
+function initializeGsapMotion() {
+  document.documentElement.classList.add('js');
   gsap.registerPlugin(ScrollTrigger);
   const lenis = window.Lenis
     ? new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false, anchors: true })
@@ -137,18 +153,32 @@ if (!reducedMotion && gsapAvailable) {
   } else {
     window.addEventListener('scroll', () => updateNavigation(window.scrollY), { passive: true });
   }
-} else if (!reducedMotion && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+}
 
-  document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
-} else {
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error(`Unable to load motion library: ${src}`));
+    document.head.appendChild(script);
+  });
+}
+
+if (reducedMotion) {
+  document.documentElement.classList.add('js');
   document.querySelectorAll('[data-reveal]').forEach((element) => element.classList.add('is-visible'));
+} else if (window.matchMedia('(min-width: 961px)').matches) {
+  loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js')
+    .then(() => loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'))
+    .then(() => loadScript('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js'))
+    .then(initializeGsapMotion)
+    .catch((error) => {
+      console.error(error);
+      revealWithObserver();
+    });
+} else {
+  revealWithObserver();
 }
 
 if (mobileMenu && menuButton) {
