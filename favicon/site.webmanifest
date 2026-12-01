@@ -1,11 +1,11 @@
 {
-  "name": "Dhananjay Sah — Developer",
+  "name": "Dhananjay Sah | Web developer, Nepal",
   "short_name": "DS",
-  "description": "Django & Python Developer — BCA Student, Nepal",
+  "description": "BCA student at Tribhuvan University, building web apps and APIs with Python in Nepal.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A0A0A",
-  "theme_color": "#0A0A0A",
+  "background_color": "#F2EDE4",
+  "theme_color": "#F2EDE4",
   "icons": [
     {
       "src": "favicon-192x192.png",
