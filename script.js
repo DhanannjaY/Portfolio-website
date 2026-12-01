@@ -96,11 +96,28 @@ function showToast(msg, type='ok') {
   const menu    = document.getElementById('mob-menu');
   const close   = document.getElementById('mob-close');
   if(!burger || !menu) return;
-  const open  = () => { menu.classList.add('open'); document.body.style.overflow='hidden'; };
-  const shut  = () => { menu.classList.remove('open'); document.body.style.overflow=''; };
+  const open  = () => {
+    menu.removeAttribute('inert');
+    menu.setAttribute('aria-hidden', 'false');
+    menu.classList.add('open');
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow='hidden';
+    close?.focus();
+  };
+  const shut  = () => {
+    menu.classList.remove('open');
+    menu.setAttribute('aria-hidden', 'true');
+    menu.setAttribute('inert', '');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow='';
+    burger.focus();
+  };
   burger.addEventListener('click', open);
   close?.addEventListener('click', shut);
   menu.querySelectorAll('.mml').forEach(l => l.addEventListener('click', shut));
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && menu.classList.contains('open')) shut();
+  });
 })();
 
 /* ── Scroll: progress, nav, spy, btt ── */
@@ -108,9 +125,13 @@ function showToast(msg, type='ok') {
   const prog  = document.getElementById('sprogress');
   const nav   = document.getElementById('nav');
   const btt   = document.getElementById('btt');
+  const hero  = document.getElementById('hero');
   const navLs = document.querySelectorAll('.nl[data-s]');
-  const mbbIs = document.querySelectorAll('.mbb-item[data-s]');
   const sects = document.querySelectorAll('section[id]');
+  let heroEnd = hero ? hero.offsetTop + hero.offsetHeight : 0;
+  const updateHeroEnd = () => {
+    heroEnd = hero ? hero.offsetTop + hero.offsetHeight : 0;
+  };
 
   function thr(fn, ms){ let t=0; return (...a)=>{ const n=Date.now(); if(n-t>=ms){t=n;fn(...a);} }; }
 
@@ -119,14 +140,14 @@ function showToast(msg, type='ok') {
     const tot = document.documentElement.scrollHeight - window.innerHeight;
     if(prog) prog.style.width = (sy/tot*100)+'%';
     if(nav)  nav.classList.toggle('scrolled', sy > 40);
-    if(btt)  btt.style.display = sy > 500 ? 'flex' : 'none';
+    if(btt)  btt.style.display = sy >= heroEnd ? 'flex' : 'none';
     let cur = '';
     sects.forEach(s => { if(sy >= s.offsetTop - 180) cur = s.id; });
     navLs.forEach(l => l.classList.toggle('active', l.getAttribute('data-s') === cur));
-    mbbIs.forEach(l => l.classList.toggle('active', l.getAttribute('data-s') === cur));
   }, 60);
 
   window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', updateHeroEnd, {passive:true});
   onScroll();
   btt?.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
 })();
@@ -252,25 +273,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   setTimeout(clearAndType, 1200);
 })();
 
-/* ── Count-up ── */
-(function(){
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if(!e.isIntersecting) return;
-      const el = e.target, target = parseInt(el.getAttribute('data-to'));
-      const dur = 1600, step = target / (dur / 16);
-      let n = 0;
-      const run = () => {
-        n = Math.min(n+step, target);
-        el.textContent = Math.floor(n)+'+';
-        if(n < target) requestAnimationFrame(run); else el.textContent = target+'+';
-      };
-      run(); io.unobserve(el);
-    });
-  }, {threshold:0.5});
-  document.querySelectorAll('.hss-num[data-to]').forEach(el => io.observe(el));
-})();
-
 /* ── Progress bar fill ── */
 (function(){
   const io = new IntersectionObserver(entries => {
@@ -282,18 +284,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     });
   }, {threshold:0.5});
   document.querySelectorAll('.ae-progress').forEach(el => io.observe(el));
-})();
-
-/* ── Nepal clock ── */
-(function(){
-  const el = document.getElementById('clk');
-  if(!el) return;
-  const tick = () => {
-    el.textContent = new Intl.DateTimeFormat('en-US',{
-      timeZone:'Asia/Kathmandu',hour:'2-digit',minute:'2-digit',hour12:true
-    }).format(new Date());
-  };
-  tick(); setInterval(tick, 10000);
 })();
 
 /* ── Draggable timeline ── */
@@ -341,6 +331,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   const out    = document.getElementById('cf-msg-out');
   const sub    = document.getElementById('cf-submit');
   const lbl    = document.getElementById('cf-label');
+  const hpEl   = document.getElementById('hp');
   if(!form) return;
 
   const KEY = '64f1d5c8-b451-45de-b0e0-7c55d8dbadb9';
@@ -367,7 +358,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     if(!vName(n)){ showToast('Enter a valid name.','err'); nameEl.focus(); return; }
     if(!vEml(em)){ showToast('Enter a valid email.','err'); emlEl.focus(); return; }
     if(!vMsg(ms)){ showToast('Message: 10–500 chars.','err'); msgEl.focus(); return; }
-    if(document.getElementById('hp')?.value) return;
+    if(hpEl?.value.trim()){
+      if(out){ out.textContent='Unable to send this message.'; out.className='err'; }
+      return;
+    }
     lastSend = Date.now();
     sub.disabled=true; if(lbl) lbl.textContent='Sending…';
     try {
@@ -403,19 +397,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       e.preventDefault(); showToast('CV coming soon!','err');
     } else { showToast('Downloading…'); }
   });
-})();
-
-/* ── Inject mobile bottom bar ── */
-(function(){
-  const bar = document.createElement('div');
-  bar.className = 'mob-bar-bottom';
-  bar.innerHTML = `
-    <a href="#hero"     class="mbb-item active" data-s="hero"><i class="bx bx-home-alt-2"></i><span>Home</span></a>
-    <a href="#about"    class="mbb-item" data-s="about"><i class="bx bx-user"></i><span>About</span></a>
-    <a href="#projects" class="mbb-item" data-s="projects"><i class="bx bx-briefcase"></i><span>Work</span></a>
-    <a href="#contact"  class="mbb-item" data-s="contact"><i class="bx bx-send"></i><span>Contact</span></a>
-  `;
-  document.body.appendChild(bar);
 })();
 
 /* ── Skill items hover noise ── */
