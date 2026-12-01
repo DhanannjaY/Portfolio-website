@@ -24,10 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
@@ -60,22 +58,6 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- LOADER -->
-  <div id="loader">
-    <div class="ld-bar"></div>
-    <div class="ld-text">
-      <span class="ld-name">DHANANJAY SAH</span>
-      <span class="ld-pct" id="ld-pct">0</span>
-    </div>
-  </div>
-
-  <!-- CURSOR -->
-  <div id="cur-ring"></div>
-  <div id="cur-dot"></div>
-
-  <!-- SCROLL PROGRESS -->
-  <div id="sprogress"></div>
-
   <!-- NAV -->
   <header>
     <nav id="nav" aria-label="Main navigation">
@@ -94,13 +76,13 @@
         <a href="#contact" class="nl" data-s="contact">Contact</a>
       </div>
       <div class="nav-right">
-        <button id="theme-btn" type="button" aria-label="Toggle theme">
-          <i class="bx bx-sun" id="theme-ico" aria-hidden="true"></i>
+        <button id="theme-btn" type="button" aria-label="Toggle theme" aria-pressed="false">
+          <span id="theme-ico" aria-hidden="true">Theme</span>
         </button>
-        <a href="#contact" class="nav-cta">Hire Me <span aria-hidden="true">↗</span></a>
+        <a href="#contact" class="nav-cta">Hire me</a>
         <button class="nav-burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"
           aria-controls="mob-menu">
-          <span></span><span></span>
+          <span aria-hidden="true"></span><span aria-hidden="true"></span>
         </button>
       </div>
     </nav>
@@ -108,13 +90,13 @@
 
   <!-- MOBILE MENU -->
   <nav class="mob-menu" id="mob-menu" aria-label="Mobile navigation" aria-hidden="true" inert>
-    <button id="mob-close" type="button" aria-label="Close navigation menu">✕</button>
+    <button id="mob-close" type="button" aria-label="Close navigation menu"><span aria-hidden="true">×</span></button>
     <div class="mm-links">
       <a href="#hero" class="mml">Home</a>
       <a href="#about" class="mml">About</a>
       <a href="#journey" class="mml">Journey</a>
-      <a href="#skills" class="mml">Skills</a>
-      <a href="#projects" class="mml">Work</a>
+      <a href="#skills" class="mml">Stack</a>
+      <a href="#projects" class="mml">Projects</a>
       <a href="#contact" class="mml">Contact</a>
     </div>
     <div class="mm-foot">
@@ -126,12 +108,10 @@
   <main id="main">
   <!-- ═══ HERO ═══ -->
   <section id="hero" class="hero">
-    <div class="hero-bg-text" aria-hidden="true">DEV</div>
-
     <div class="hero-content">
       <div class="hero-left">
         <div class="hero-eyebrow">
-          <span class="he-dot"></span>
+          <span class="he-dot" aria-hidden="true"></span>
           <span>Available for freelance work, Nepal and remote</span>
         </div>
 
@@ -146,76 +126,35 @@
 
         <div class="hero-actions">
           <a href="#projects" class="btn-solid">See My Work</a>
-          <a href="#contact" class="btn-line">Get In Touch</a>
+          <a href="#contact" class="btn-line">Get in touch</a>
         </div>
 
-        <div class="hero-scroll-tag">
-          <div class="hst-line"></div>
-          <span>Scroll</span>
-        </div>
-      </div>
-
-      <div class="hero-right">
-        <!-- Terminal window -->
-        <div class="terminal" id="terminal">
-          <div class="term-bar">
-            <div class="term-dots">
-              <span class="td-r"></span><span class="td-y"></span><span class="td-g"></span>
-            </div>
-            <span class="term-title">bash — dhananjay@dev</span>
-          </div>
-          <div class="term-body" id="term-body">
-            <div class="term-line">
-              <span class="tp">~/portfolio</span>
-              <span class="tc"> $ </span>
-              <span class="term-typed" id="term-typed"></span>
-              <span class="term-cursor" id="term-cursor">█</span>
-            </div>
-            <div class="term-output" id="term-output"></div>
-          </div>
-        </div>
-
-        <!-- Stat cards stacked -->
-        <div class="hero-stat-stack">
+        <div class="hero-stat-stack" data-reveal>
           <div class="hss-card">
             <span class="hss-num">6</span>
             <span class="hss-label">Projects</span>
           </div>
-          <div class="hss-divider"></div>
+          <div class="hss-divider" aria-hidden="true"></div>
           <div class="hss-card">
             <span class="hss-num">Django</span>
             <span class="hss-label">Since 2025</span>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- Marquee strip -->
-    <div class="hero-marquee" aria-hidden="true">
-      <div class="hm-track">
-        <span>Django</span><span aria-hidden>✦</span>
-        <span>Python</span><span aria-hidden>✦</span>
-        <span>PostgreSQL</span><span aria-hidden>✦</span>
-        <span>REST API</span><span aria-hidden>✦</span>
-        <span>JavaScript</span><span aria-hidden>✦</span>
-        <span>Git</span><span aria-hidden>✦</span>
-        <span>Django</span><span aria-hidden>✦</span>
-        <span>Python</span><span aria-hidden>✦</span>
-        <span>PostgreSQL</span><span aria-hidden>✦</span>
-        <span>REST API</span><span aria-hidden>✦</span>
-        <span>JavaScript</span><span aria-hidden>✦</span>
-        <span>Git</span><span aria-hidden>✦</span>
+        <div class="hero-scroll-tag">
+          <div class="hst-line" aria-hidden="true"></div>
+          <span>Scroll</span>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ═══ ABOUT ═══ -->
   <section id="about" class="about">
-    <div class="sec-number" aria-hidden="true">02</div>
     <div class="about-wrap">
 
       <div class="about-col-l" data-reveal>
-        <div class="sec-label">About Me</div>
+        <div class="sec-label">~/about</div>
         <h2 class="sec-heading">About</h2>
 
         <!-- Portrait frame -->
@@ -224,7 +163,7 @@
             <div class="pf-initials">DS</div>
             <div class="pf-caption">Dhananjay Sah · Nepal</div>
           </div>
-          <div class="pf-tag">Open to work ↗</div>
+          <div class="pf-tag">BCA · Tribhuvan University</div>
         </div>
       </div>
 
@@ -238,29 +177,22 @@
         </p>
 
         <div class="about-pills">
-          <span><i class="bx bxs-map-pin"></i>Nepal, KTM</span>
-          <span><i class="bx bxs-graduation"></i>BCA — 4th Year</span>
-          <span><i class="bx bx-code-alt"></i>Open to Work</span>
+          <span>Nepal</span>
+          <span>BCA · 2023 to 2027</span>
         </div>
 
         <div class="about-edu">
           <div class="ae-row">
-            <div class="ae-dot"></div>
+            <div class="ae-dot" aria-hidden="true"></div>
             <div class="ae-info">
               <strong>Bachelor of Computer Applications</strong>
               <span>Tribhuvan University · 2023 — 2027</span>
-            </div>
-            <div class="ae-progress">
-              <div class="aep-track">
-                <div class="aep-fill" data-w="75"></div>
-              </div>
-              <span>75%</span>
             </div>
           </div>
         </div>
 
         <a href="Resume.pdf" class="about-cv" id="dl-cv">
-          Download CV <span class="acv-arrow">↓</span>
+          Download CV
         </a>
       </div>
     </div>
@@ -268,9 +200,8 @@
 
   <!-- ═══ JOURNEY ═══ -->
   <section id="journey" class="journey">
-    <div class="sec-number" aria-hidden="true">03</div>
     <div class="container">
-      <div class="sec-label" data-reveal>Journey</div>
+      <div class="sec-label" data-reveal>~/journey</div>
       <h2 class="sec-heading" data-reveal data-delay="80">Journey</h2>
 
       <!-- Horizontal scroll timeline -->
@@ -280,42 +211,32 @@
           <div class="jtl-item" data-reveal data-delay="100">
             <div class="jtl-year">2022</div>
             <div class="jtl-card">
-              <div class="jtlc-index">01</div>
+              <div class="jtlc-index" aria-hidden="true">01</div>
               <h3>First Code</h3>
-              <em>Personal Project</em>
+              <span class="jtl-subtitle">Personal Project</span>
               <p>Wrote my first console application in Python & C. The spark that turned into a career direction.</p>
               <div class="jtlc-tags"><span>Python</span><span>C</span></div>
             </div>
           </div>
 
-          <div class="jtl-connector" aria-hidden="true">
-            <div class="jtlcon-line"></div>
-            <div class="jtlcon-arrow">→</div>
-          </div>
-
           <div class="jtl-item" data-reveal data-delay="200">
             <div class="jtl-year">2023</div>
             <div class="jtl-card">
-              <div class="jtlc-index">02</div>
+              <div class="jtlc-index" aria-hidden="true">02</div>
               <h3>BCA Begins</h3>
-              <em>Tribhuvan University</em>
+              <span class="jtl-subtitle">Tribhuvan University</span>
               <p>Enrolled in BCA. Dived deep into data structures, algorithms, and database fundamentals alongside real
                 projects.</p>
               <div class="jtlc-tags"><span>DSA</span><span>DBMS</span><span>Java</span></div>
             </div>
           </div>
 
-          <div class="jtl-connector" aria-hidden="true">
-            <div class="jtlcon-line"></div>
-            <div class="jtlcon-arrow">→</div>
-          </div>
-
           <div class="jtl-item" data-reveal data-delay="300">
             <div class="jtl-year">2025</div>
             <div class="jtl-card jtl-card--active">
-              <div class="jtlc-index">03</div>
+              <div class="jtlc-index" aria-hidden="true">03</div>
               <h3>Web development</h3>
-              <em>Self-taught · Present</em>
+              <span class="jtl-subtitle">Self-taught · Present</span>
               <p>Started building web applications with Django and REST APIs.</p>
               <div class="jtlc-tags"><span>Django</span><span>DRF</span><span>PostgreSQL</span><span>REST</span></div>
             </div>
@@ -328,9 +249,8 @@
 
   <!-- ═══ SKILLS ═══ -->
   <section id="skills" class="skills">
-    <div class="sec-number" aria-hidden="true">04</div>
     <div class="container">
-      <div class="sec-label" data-reveal>Stack</div>
+      <div class="sec-label" data-reveal>~/stack</div>
       <h2 class="sec-heading" data-reveal data-delay="80">Stack</h2>
 
       <div class="skills-groups" data-reveal>
@@ -352,204 +272,93 @@
 
   <!-- ═══ PROJECTS ═══ -->
   <section id="projects" class="projects">
-    <div class="sec-number" aria-hidden="true">05</div>
     <div class="container">
-      <div class="sec-label" data-reveal>Work</div>
+      <div class="sec-label" data-reveal>~/work</div>
       <h2 class="sec-heading" data-reveal data-delay="80">Projects</h2>
 
-      <div class="filter-row" data-reveal data-delay="120">
-        <button class="fbtn active" data-f="all">All</button>
-        <button class="fbtn" data-f="web">Web</button>
-        <button class="fbtn" data-f="python">Python</button>
-        <button class="fbtn" data-f="cli">CLI</button>
-        <button class="fbtn" data-f="civic">Civic</button>
-      </div>
-
-      <!-- Bento-style project grid -->
-      <div class="proj-bento" id="proj-bento">
-
-        <!-- Card 1 — Expense Manager -->
-        <article class="pb-card pb-large" data-cat="web python" data-reveal data-delay="150">
-          <div class="pbc-visual pbv-crimson">
-            <div class="pbcv-num">01</div>
-            <div class="pbcv-shapes">
-              <div class="pvs-rect pvs-r1"></div>
-              <div class="pvs-rect pvs-r2"></div>
-              <div class="pvs-line pvs-ln1"></div>
-              <div class="pvs-line pvs-ln2"></div>
-            </div>
-            <div class="pbcv-icon"><i class="bx bx-wallet"></i></div>
+      <article class="project-feature" data-reveal>
+        <div class="project-feature-visual">
+          <svg class="chart-preview" viewBox="0 0 900 360" role="img"
+            aria-labelledby="expense-chart-title expense-chart-desc">
+            <title id="expense-chart-title">Expense Manager chart preview</title>
+            <desc id="expense-chart-desc">Illustrative expense chart without numerical values.</desc>
+            <path class="chart-grid" d="M80 60H850M80 130H850M80 200H850M80 270H850M80 320H850" />
+            <path class="chart-axis" d="M80 40V320H850" />
+            <rect class="chart-bar" x="150" y="188" width="72" height="132" rx="4" />
+            <rect class="chart-bar" x="290" y="132" width="72" height="188" rx="4" />
+            <rect class="chart-bar" x="430" y="220" width="72" height="100" rx="4" />
+            <rect class="chart-bar" x="570" y="104" width="72" height="216" rx="4" />
+            <rect class="chart-bar" x="710" y="158" width="72" height="162" rx="4" />
+          </svg>
+        </div>
+        <div class="project-feature-body">
+          <h3>Expense Manager</h3>
+          <p>Expense tracking project with Django, budget categories, CSV export and chart analytics.</p>
+          <ul class="project-tech" aria-label="Technologies">
+            <li>Python</li><li>Django</li><li>PostgreSQL</li><li>Chart.js</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/DhanannjaY/expense-management-system" target="_blank" rel="noopener"
+              aria-label="Expense Manager source code">Code</a>
           </div>
-          <div class="pbc-body">
-            <div class="pbc-meta">
-              <span class="pbc-tag pbc-tag--red">Featured</span>
-              <span class="pbc-year">2025</span>
-            </div>
-            <h3>Expense Manager</h3>
-            <p>Full-stack Django app — user auth, Chart.js analytics, category system, budget tracking, CSV export.
-              Production-grade MVT architecture.</p>
-            <div class="pbc-stack">
-              <span>Python</span><span>Django</span><span>PostgreSQL</span><span>Chart.js</span>
-            </div>
-            <div class="pbc-links">
-                  <a href="https://github.com/DhanannjaY/expense-management-system" target="_blank" rel="noopener"
-                    class="pcl-btn"><i class="bx bxl-github" aria-hidden="true"></i> Code</a>
-            </div>
-          </div>
+        </div>
+      </article>
+
+      <div class="project-list" id="proj-bento">
+        <article class="project-row" data-reveal>
+          <h3>Sajha Samasya</h3>
+          <p>Civic complaint and tracking platform for reporting local issues in Nepal.</p>
+          <ul class="project-tech" aria-label="Technologies">
+            <li>Python</li><li>Django</li><li>PostgreSQL</li>
+          </ul>
+          <a href="https://github.com/DhanannjaY/sajha-samasya-django" target="_blank" rel="noopener"
+            aria-label="Sajha Samasya source code">Code</a>
         </article>
-
-        <!-- Card 2 — Sajha Samasya -->
-        <article class="pb-card pb-reg" data-cat="web python civic" data-reveal data-delay="220">
-          <div class="pbc-visual pbv-navy">
-            <div class="pbcv-num">02</div>
-            <div class="pbcv-shapes">
-              <div class="pvs-circle pvs-c1"></div>
-              <div class="pvs-circle pvs-c2"></div>
-            </div>
-            <div class="pbcv-icon"><i class="bx bx-map-pin"></i></div>
-          </div>
-          <div class="pbc-body">
-            <div class="pbc-meta">
-              <span class="pbc-tag pbc-tag--red">New</span>
-              <span class="pbc-year">2026</span>
-            </div>
-            <h3>Sajha Samasya</h3>
-            <p>Civic complaint and tracking platform for Nepal — citizens report local problems (water, roads,
-              electricity, waste) and communities upvote issues affecting them.</p>
-            <div class="pbc-stack">
-              <span>Python</span><span>Django</span><span>PostgreSQL</span>
-            </div>
-            <div class="pbc-links">
-              <a href="https://github.com/DhanannjaY/sajha-samasya-django" target="_blank" rel="noopener"
-                class="pcl-btn"><i class="bx bxl-github"></i> Code</a>
-            </div>
-          </div>
+        <article class="project-row" data-reveal>
+          <h3>Inventory Management System</h3>
+          <p>Django REST Framework app for stock, sales, purchases and profit/loss tracking.</p>
+          <ul class="project-tech" aria-label="Technologies">
+            <li>Django</li><li>DRF</li><li>JavaScript</li><li>PostgreSQL</li>
+          </ul>
+          <a href="https://github.com/DhanannjaY/inventory_system" target="_blank" rel="noopener"
+            aria-label="Inventory Management System source code">Code</a>
         </article>
-
-        <!-- Card 3 — Inventory Management System -->
-        <article class="pb-card pb-reg" data-cat="web python" data-reveal data-delay="290">
-          <div class="pbc-visual pbv-dark">
-            <div class="pbcv-num">03</div>
-            <div class="pbcv-terminal">
-              <div class="pvt-line"><span class="pvt-p">$</span> add_stock()</div>
-              <div class="pvt-line pvt-out">SKU: INV-009 | Qty: 240</div>
-              <div class="pvt-line"><span class="pvt-p">$</span> profit_report()</div>
-              <div class="pvt-line pvt-cur">█</div>
-            </div>
-          </div>
-          <div class="pbc-body">
-            <div class="pbc-meta">
-              <span class="pbc-tag pbc-tag--red">New</span>
-              <span class="pbc-year">2026</span>
-            </div>
-            <h3>Inventory Management System</h3>
-            <p>Production-style mini ERP built with Django REST Framework and vanilla JS frontend — tracks stock,
-              records sales &amp; purchases, and monitors profit/loss in real time.</p>
-            <div class="pbc-stack">
-              <span>Django</span><span>DRF</span><span>JavaScript</span><span>PostgreSQL</span>
-            </div>
-            <div class="pbc-links">
-              <a href="https://github.com/DhanannjaY/inventory_system" target="_blank" rel="noopener"
-                class="pcl-btn"><i class="bx bxl-github"></i> Code</a>
-            </div>
-          </div>
+        <article class="project-row" data-reveal>
+          <h3>TU BCA Document Assistant</h3>
+          <p>Rule-based validator for TU BCA project and internship reports.</p>
+          <ul class="project-tech" aria-label="Technologies">
+            <li>Python</li><li>Django</li><li>Rule engine</li>
+          </ul>
+          <a href="https://github.com/DhanannjaY/tu-doc-assistant-django" target="_blank" rel="noopener"
+            aria-label="TU BCA Document Assistant source code">Code</a>
         </article>
-
-        <!-- Card 4 — TU BCA Document Assistant -->
-        <article class="pb-card pb-large" data-cat="web python" data-reveal data-delay="360">
-          <div class="pbc-visual pbv-crimson">
-            <div class="pbcv-num">04</div>
-            <div class="pbcv-shapes">
-              <div class="pvs-rect pvs-r1"></div>
-              <div class="pvs-rect pvs-r2"></div>
-              <div class="pvs-line pvs-ln1"></div>
-              <div class="pvs-line pvs-ln2"></div>
-            </div>
-            <div class="pbcv-icon"><i class="bx bx-file"></i></div>
-          </div>
-          <div class="pbc-body">
-            <div class="pbc-meta">
-              <span class="pbc-tag pbc-tag--red">New</span>
-              <span class="pbc-year">2026</span>
-            </div>
-            <h3>TU BCA Document Assistant</h3>
-            <p>Rule-based academic document validator for Tribhuvan University FOHSS students — validates BCA project
-              reports and internship reports against official TU formatting guidelines.</p>
-            <div class="pbc-stack">
-              <span>Python</span><span>Django</span><span>Rule Engine</span>
-            </div>
-            <div class="pbc-links">
-              <a href="https://github.com/DhanannjaY/tu-doc-assistant-django" target="_blank" rel="noopener"
-                class="pcl-btn"><i class="bx bxl-github"></i> Code</a>
-            </div>
-          </div>
+        <article class="project-row" data-reveal>
+          <h3>Weather App</h3>
+          <p>Python desktop weather app with OpenWeather data and a Tkinter interface.</p>
+          <ul class="project-tech" aria-label="Technologies">
+            <li>Python</li><li>Tkinter</li><li>OpenWeather</li>
+          </ul>
+          <a href="https://github.com/DhanannjaY/Weather_App-Python" target="_blank" rel="noopener"
+            aria-label="Weather App source code">Code</a>
         </article>
-
-        <!-- Card 5 — Weather App -->
-        <article class="pb-card pb-reg" data-cat="python" data-reveal data-delay="430">
-          <div class="pbc-visual pbv-navy">
-            <div class="pbcv-num">05</div>
-            <div class="pbcv-shapes">
-              <div class="pvs-circle pvs-c1"></div>
-              <div class="pvs-circle pvs-c2"></div>
-            </div>
-            <div class="pbcv-icon"><i class="bx bx-cloud-sun"></i></div>
-          </div>
-          <div class="pbc-body">
-            <div class="pbc-meta">
-              <span class="pbc-year">2025</span>
-            </div>
-            <h3>Weather App</h3>
-            <p>Python desktop app with OpenWeather API, geocoding, 7-day forecast, Tkinter GUI.</p>
-            <div class="pbc-stack">
-              <span>Python</span><span>Tkinter</span><span>OpenWeather</span>
-            </div>
-            <div class="pbc-links">
-              <a href="https://github.com/DhanannjaY/Weather_App-Python" target="_blank" rel="noopener"
-                class="pcl-btn"><i class="bx bxl-github" aria-hidden="true"></i> Code</a>
-            </div>
-          </div>
+        <article class="project-row" data-reveal>
+          <h3>Stock Manager</h3>
+          <p>Console Python app for managing product stock, IDs, prices and quantities.</p>
+          <ul class="project-tech" aria-label="Technologies">
+            <li>Python</li><li>CLI</li><li>Dict DS</li>
+          </ul>
+          <a href="https://github.com/DhanannjaY/Stock-Management-System" target="_blank" rel="noopener"
+            aria-label="Stock Manager source code">Code</a>
         </article>
-
-        <!-- Card 6 — Stock Manager -->
-        <article class="pb-card pb-reg" data-cat="python cli" data-reveal data-delay="500">
-          <div class="pbc-visual pbv-dark">
-            <div class="pbcv-num">06</div>
-            <div class="pbcv-terminal">
-              <div class="pvt-line"><span class="pvt-p">$</span> add_product()</div>
-              <div class="pvt-line pvt-out">ID: P004 | Qty: 120</div>
-              <div class="pvt-line"><span class="pvt-p">$</span> view_stock()</div>
-              <div class="pvt-line pvt-cur">█</div>
-            </div>
-          </div>
-          <div class="pbc-body">
-            <div class="pbc-meta">
-              <span class="pbc-tag pbc-tag--gray">CLI</span>
-              <span class="pbc-year">2025</span>
-            </div>
-            <h3>Stock Manager</h3>
-            <p>Console Python app — dictionary-driven menu to manage product stock, ID, price, and quantity.</p>
-            <div class="pbc-stack">
-              <span>Python</span><span>CLI</span><span>Dict DS</span>
-            </div>
-            <div class="pbc-links">
-              <a href="https://github.com/DhanannjaY/Stock-Management-System" target="_blank" rel="noopener"
-                class="pcl-btn"><i class="bx bxl-github"></i> Code</a>
-            </div>
-          </div>
-        </article>
-
       </div>
     </div>
   </section>
 
   <!-- ═══ CONTACT ═══ -->
   <section id="contact" class="contact">
-    <div class="sec-number" aria-hidden="true">06</div>
-
     <div class="contact-split">
       <div class="cs-left" data-reveal>
-        <div class="sec-label">Contact</div>
+        <div class="sec-label">~/contact</div>
         <h2 class="sec-heading">Contact</h2>
         <p class="cs-sub">Send me a message or reach out directly.</p>
 
@@ -564,13 +373,14 @@
           </a>
           <a href="mailto:dhananjaysah46@gmail.com" class="csl-row">
             <span class="csl-label">Email</span>
-            <span class="csl-val">dhananjaysah46@gmail.com ↗</span>
+            <span class="csl-val">dhananjaysah46@gmail.com</span>
           </a>
         </div>
       </div>
 
       <div class="cs-right" data-reveal data-delay="120">
-        <form id="cf">
+        <form id="cf" method="POST" action="https://api.web3forms.com/submit">
+          <input type="hidden" name="access_key" value="64f1d5c8-b451-45de-b0e0-7c55d8dbadb9">
           <div class="cf-row">
             <div class="cf-field">
               <label for="cf-name">Name *</label>
@@ -590,11 +400,10 @@
           </div>
           <div class="honeypot" aria-hidden="true">
             <label for="hp">Leave this field empty</label>
-            <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off">
+            <input type="text" name="botcheck" id="hp" tabindex="-1" autocomplete="off">
           </div>
           <button type="submit" id="cf-submit">
             <span id="cf-label">Send Message</span>
-            <span class="cf-arrow">→</span>
           </button>
           <p id="cf-msg-out" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
@@ -613,17 +422,15 @@
       </div>
       <p class="fi-tagline">Dhananjay Sah · Web developer, Nepal</p>
       <div class="fi-right">
-        <a href="https://github.com/DhanannjaY" target="_blank" rel="noopener" aria-label="GitHub"><i
-            class="bx bxl-github"></i></a>
-        <a href="https://www.linkedin.com/in/dhananjay4s/" target="_blank" rel="noopener" aria-label="LinkedIn"><i
-            class="bx bxl-linkedin"></i></a>
-        <a href="mailto:dhananjaysah46@gmail.com" aria-label="Email"><i class="bx bx-envelope"></i></a>
+        <a href="https://github.com/DhanannjaY" target="_blank" rel="noopener">github.com/DhanannjaY</a>
+        <a href="https://www.linkedin.com/in/dhananjay4s/" target="_blank" rel="noopener">linkedin.com/in/dhananjay4s/</a>
+        <a href="mailto:dhananjaysah46@gmail.com">Email</a>
       </div>
     </div>
   </footer>
 
   <!-- BACK TO TOP -->
-  <button id="btt" type="button" aria-label="Back to top">↑</button>
+  <button id="btt" type="button" aria-label="Back to top">Top</button>
 
   <!-- TOAST -->
   <div id="toast-zone"></div>
