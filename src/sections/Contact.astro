@@ -1,0 +1,259 @@
+---
+import { site } from '@data/site';
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="panel">
+      <div class="intro">
+        <h2 id="contact-title" class="section-title">Contact</h2>
+        <p>Tell me about a project, an internship or a role.</p>
+        <div class="email">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <button class="copy" type="button" data-copy={site.email}>Copy</button>
+        </div>
+        <ul class="social" role="list">
+          <li><a href={site.social.github.href} target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href={site.social.linkedin.href} target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+
+      <form class="form" method="post" action={site.form.endpoint} data-contact-form>
+        <input type="hidden" name="access_key" value={site.form.accessKey} />
+        <input type="hidden" name="subject" value="New message from dhananjaysah.com.np" />
+
+        <div class="pair">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required minlength="2" />
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="1000"></textarea>
+          <span class="count" data-char-count aria-hidden="true">0 / 1000</span>
+        </div>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="cf-botcheck">Leave this field empty</label>
+          <input id="cf-botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button class="btn btn-lg submit" type="submit">Send message</button>
+        <p class="status" role="status" aria-live="polite" data-form-status></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initContactForm, initCopyButtons } from '@scripts/contact';
+  initContactForm();
+  initCopyButtons();
+</script>
+
+<style>
+  .contact {
+    padding-top: 0;
+  }
+
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--space-16);
+    padding: clamp(32px, 6vw, 64px);
+    border-radius: var(--radius-xl);
+    background: var(--panel);
+    color: var(--panel-ink);
+  }
+
+  .panel :focus-visible {
+    outline-color: #f2ede4;
+  }
+
+  .intro p {
+    max-width: 40ch;
+    margin-top: var(--space-4);
+    color: var(--panel-ink-2);
+    font-size: var(--text-md);
+  }
+
+  .email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-10);
+  }
+
+  .email a {
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    text-decoration-color: rgb(255 255 255 / 0.35);
+    transition: text-decoration-color var(--duration) var(--ease-out);
+  }
+
+  .email a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .copy {
+    min-height: 36px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--panel-line);
+    border-radius: var(--radius-full);
+    background: transparent;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition: background-color var(--duration) var(--ease-out);
+  }
+
+  .copy:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .social {
+    display: flex;
+    gap: var(--space-6);
+    margin-top: var(--space-4);
+  }
+
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--panel-ink-2);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition: color var(--duration) var(--ease-out);
+  }
+
+  .social a:hover {
+    color: var(--panel-ink);
+  }
+
+  /* Form */
+  .form {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--panel-line);
+    border-radius: var(--radius-md);
+    background: rgb(255 255 255 / 0.06);
+    color: var(--panel-ink);
+    font-size: var(--text-base);
+    transition: border-color var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 140px;
+  }
+
+  input::placeholder {
+    color: #9aa5bd;
+  }
+
+  input:hover,
+  textarea:hover {
+    border-color: rgb(255 255 255 / 0.28);
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #f2ede4;
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  input:user-invalid,
+  textarea:user-invalid {
+    border-color: #ff9a9a;
+  }
+
+  .count {
+    justify-self: end;
+    color: #9aa5bd;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .honeypot {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .submit {
+    justify-self: start;
+    border-radius: var(--radius-md);
+    background: var(--panel-ink);
+    color: var(--panel);
+  }
+
+  .submit:hover {
+    background: #e8e0d4;
+  }
+
+  .submit:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .status {
+    min-height: 1.5em;
+    color: var(--panel-ink-2);
+    font-size: var(--text-sm);
+  }
+
+  .status[data-state='error'] {
+    color: #ff9a9a;
+  }
+
+  @media (max-width: 860px) {
+    .panel {
+      grid-template-columns: 1fr;
+      gap: var(--space-12);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+
+    .submit {
+      justify-self: stretch;
+    }
+  }
+</style>

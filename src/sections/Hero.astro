@@ -1,0 +1,95 @@
+---
+import { site } from '@data/site';
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container">
+    <h1 id="hero-title" class="title">
+      I build web applications with Django and PostgreSQL<span class="stop">.</span>
+    </h1>
+    <p class="lead">
+      I’m {site.name}, a BCA student at Tribhuvan University in {site.location}. I design the interface in Figma,
+      then build the database, REST API and front end behind it.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary btn-lg" href="#projects">See my projects</a>
+      <a class="btn btn-secondary btn-lg" href={site.resume} download>Download résumé</a>
+    </div>
+    <ul class="links" role="list">
+      <li><a class="text-link" href={site.social.github.href} target="_blank" rel="noopener">GitHub ↗</a></li>
+      <li><a class="text-link" href={site.social.linkedin.href} target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      <li><a class="text-link" href={`mailto:${site.email}`}>{site.email}</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(72px, 12vw, 160px) clamp(64px, 9vw, 112px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .title {
+    max-width: 15ch;
+    font-size: var(--text-display);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .stop {
+    color: var(--accent);
+  }
+
+  .lead {
+    max-width: 52ch;
+    margin-top: var(--space-8);
+    color: var(--ink-2);
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-10);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-10);
+    font-size: var(--text-sm);
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The one entrance animation on the page */
+  @media (prefers-reduced-motion: no-preference) {
+    .container > * {
+      animation: rise 600ms var(--ease-out) both;
+    }
+
+    .lead { animation-delay: 60ms; }
+    .cta { animation-delay: 120ms; }
+    .links { animation-delay: 180ms; }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cta .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>

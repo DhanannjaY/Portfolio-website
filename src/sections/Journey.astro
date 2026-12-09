@@ -1,0 +1,87 @@
+---
+import { journey } from '@data/journey';
+---
+
+<section class="section" id="journey" aria-labelledby="journey-title">
+  <div class="container layout">
+    <h2 id="journey-title" class="section-title">Journey</h2>
+
+    <ol class="timeline" role="list">
+      {journey.map((item) => (
+        <li class:list={['item', { current: item.current }]}>
+          <p class="period">{item.period}</p>
+          <div class="content">
+            <h3>{item.title}</h3>
+            <p class="place">{item.place}</p>
+            <p class="detail">{item.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .timeline {
+    border-top: 1px solid var(--line);
+  }
+
+  .item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: var(--space-6);
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .period {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.75;
+  }
+
+  .current .period {
+    color: var(--accent);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    letter-spacing: -0.02em;
+  }
+
+  .place {
+    margin-top: var(--space-1);
+    color: var(--ink-3);
+    font-size: var(--text-sm);
+  }
+
+  .detail {
+    max-width: 56ch;
+    margin-top: var(--space-3);
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .item {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+      padding-block: var(--space-6);
+    }
+  }
+</style>

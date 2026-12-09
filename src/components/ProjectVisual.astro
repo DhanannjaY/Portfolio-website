@@ -1,0 +1,401 @@
+---
+/*
+  A simplified, text-free sketch of each project's main screen, drawn in CSS.
+  Purely illustrative, so it is hidden from assistive tech.
+*/
+import type { ProjectVisual } from '@data/projects';
+
+interface Props {
+  kind: ProjectVisual;
+  large?: boolean;
+}
+
+const { kind, large = false } = Astro.props;
+const bars = [38, 62, 45, 80, 56, 92, 70];
+---
+
+<div class:list={['stage', `stage-${kind}`, { large }]} aria-hidden="true">
+  <div class:list={['window', { dark: kind === 'terminal' }]}>
+    <div class="chrome"><i></i><i></i><i></i></div>
+
+    {kind === 'finance' && (
+      <div class="finance">
+        <div class="finance-head"><b class="w-40"></b><b class="w-20 accent"></b></div>
+        <div class="chart">
+          {bars.map((height, index) => (
+            <span style={`--h:${height}%`} class:list={{ hi: index === 5 }}></span>
+          ))}
+        </div>
+        <div class="rows">
+          <p><i class="dot navy"></i><b class="w-50"></b><b class="w-15 end"></b></p>
+          <p><i class="dot stone"></i><b class="w-40"></b><b class="w-15 end"></b></p>
+          <p><i class="dot crimson"></i><b class="w-60"></b><b class="w-15 end"></b></p>
+        </div>
+      </div>
+    )}
+
+    {kind === 'civic' && (
+      <div class="list">
+        {['open', 'progress', 'done', 'open'].map((state) => (
+          <p>
+            <i class="pin"></i>
+            <span class="stack"><b class="w-70"></b><b class="w-40 faint"></b></span>
+            <em class={`pill ${state}`}></em>
+          </p>
+        ))}
+      </div>
+    )}
+
+    {kind === 'inventory' && (
+      <div class="table">
+        <p class="thead"><b></b><b></b><b></b><b></b></p>
+        {[0, 1, 2, 3, 4].map((row) => (
+          <p class:list={{ sel: row === 1 }}><b></b><b></b><b></b><b></b></p>
+        ))}
+      </div>
+    )}
+
+    {kind === 'document' && (
+      <div class="doc">
+        <div class="page">
+          <b class="w-50 title"></b>
+          <b class="w-90"></b><b class="w-80"></b>
+          <b class="w-90 flag"></b>
+          <b class="w-70"></b><b class="w-85"></b><b class="w-60"></b>
+        </div>
+        <div class="checks">
+          <p><i class="ok"></i><b class="w-70"></b></p>
+          <p><i class="ok"></i><b class="w-60"></b></p>
+          <p><i class="warn"></i><b class="w-80"></b></p>
+        </div>
+      </div>
+    )}
+
+    {kind === 'weather' && (
+      <div class="weather">
+        <div class="now"><i class="sun"></i><span class="stack"><b class="w-60 big"></b><b class="w-40 faint"></b></span></div>
+        <div class="days">
+          {[64, 72, 58, 80, 68].map((height) => (
+            <span><i style={`--h:${height}%`}></i></span>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {kind === 'terminal' && (
+      <div class="term">
+        <p><em class="prompt"></em><b class="w-50"></b></p>
+        <p><b class="w-30 c1"></b><b class="w-20 c2"></b><b class="w-15 c3"></b></p>
+        <p><b class="w-30 c1"></b><b class="w-20 c2"></b><b class="w-15 c3"></b></p>
+        <p><b class="w-30 c1"></b><b class="w-20 c2"></b><b class="w-15 c3"></b></p>
+        <p><em class="prompt"></em><i class="caret"></i></p>
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  .stage {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 220px;
+    padding: var(--space-8) var(--space-8) 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--stage-navy);
+  }
+
+  .stage.large {
+    height: 100%;
+    min-height: 340px;
+    padding: var(--space-12) var(--space-12) 0;
+  }
+
+  .stage-civic { background: var(--stage-crimson); }
+  .stage-inventory { background: var(--stage-stone); }
+  .stage-document { background: var(--stage-charcoal); }
+  .stage-weather { background: var(--stage-navy-2); }
+  .stage-terminal { background: var(--stage-ink); }
+
+  .window {
+    width: 100%;
+    max-width: 440px;
+    height: 100%;
+    padding: 0 var(--space-4) var(--space-4);
+    border-radius: 10px 10px 0 0;
+    background: var(--mock-bg);
+    box-shadow: 0 -1px 0 rgb(255 255 255 / 0.25), 0 20px 40px -12px rgb(0 0 0 / 0.45);
+    transform: translateY(6px);
+    transition: transform var(--duration) var(--ease-out);
+  }
+
+  .large .window {
+    max-width: 520px;
+  }
+
+  :global(.project:hover) .window {
+    transform: translateY(0);
+  }
+
+  .window.dark {
+    background: #111111;
+  }
+
+  .chrome {
+    display: flex;
+    gap: 6px;
+    padding: 12px 0;
+  }
+
+  .chrome i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mock-line);
+  }
+
+  .dark .chrome i {
+    background: #2c2c2c;
+  }
+
+  b {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--mock-ink);
+  }
+
+  .faint { background: var(--mock-line); }
+  .accent { background: #c1121f; }
+  .w-15 { width: 15%; } .w-20 { width: 20%; } .w-30 { width: 30%; } .w-40 { width: 40%; }
+  .w-50 { width: 50%; } .w-60 { width: 60%; } .w-70 { width: 70%; } .w-80 { width: 80%; }
+  .w-85 { width: 85%; } .w-90 { width: 90%; }
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stack {
+    display: grid;
+    flex: 1;
+    gap: 6px;
+  }
+
+  .end { margin-left: auto; }
+
+  /* Finance */
+  .finance-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+  }
+
+  .chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 88px;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--mock-line);
+  }
+
+  .large .chart { height: 120px; }
+
+  .chart span {
+    flex: 1;
+    height: var(--h);
+    border-radius: 4px 4px 0 0;
+    background: #d9cfc0;
+  }
+
+  .chart span.hi { background: #c1121f; }
+
+  .rows {
+    display: grid;
+    gap: 12px;
+    margin-top: var(--space-4);
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .dot.navy { background: #1b2a4a; }
+  .dot.stone { background: #8c8070; }
+  .dot.crimson { background: #c1121f; }
+
+  /* Civic */
+  .list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .list p {
+    padding: 10px;
+    border: 1px solid var(--mock-line);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .pin {
+    width: 14px;
+    height: 14px;
+    border-radius: 50% 50% 50% 2px;
+    background: #1b2a4a;
+    transform: rotate(-45deg);
+  }
+
+  .pill {
+    width: 44px;
+    height: 16px;
+    border-radius: 999px;
+  }
+
+  .pill.open { background: #e8e0d4; }
+  .pill.progress { background: #f6dedb; box-shadow: inset 0 0 0 1px #c1121f; }
+  .pill.done { background: #1b2a4a; }
+
+  /* Inventory */
+  .table {
+    display: grid;
+    border: 1px solid var(--mock-line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .table p {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 12px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--mock-line);
+  }
+
+  .table .thead {
+    border-top: 0;
+    background: var(--mock-bg);
+  }
+
+  .table .thead b { background: #aeb8cc; }
+  .table .sel { background: #f6dedb; }
+  .table .sel b:first-child { background: #c1121f; }
+
+  /* Document */
+  .doc {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .page {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 14px;
+    border: 1px solid var(--mock-line);
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  .page .title { height: 10px; margin-bottom: 4px; background: #1b2a4a; }
+  .page .flag { background: #f6dedb; box-shadow: 0 0 0 3px #f6dedb, inset 0 0 0 1px #c1121f; }
+
+  .checks {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding-top: 6px;
+  }
+
+  .ok,
+  .warn {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+  }
+
+  .ok { background: #1b2a4a; }
+  .warn { background: #fff; box-shadow: inset 0 0 0 3px #c1121f; }
+
+  /* Weather */
+  .weather {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .now {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .sun {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #c1121f;
+  }
+
+  .big { height: 14px; }
+
+  .days {
+    display: flex;
+    gap: 10px;
+    height: 72px;
+  }
+
+  .days span {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    padding: 6px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid var(--mock-line);
+  }
+
+  .days i {
+    width: 100%;
+    height: var(--h);
+    border-radius: 4px;
+    background: #aeb8cc;
+  }
+
+  /* Terminal */
+  .term {
+    display: grid;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  .term b { background: #2c2c2c; }
+  .term .c1 { background: #c0b8ac; }
+  .term .c2 { background: #7090d0; }
+  .term .c3 { background: #e53030; }
+
+  .prompt {
+    width: 10px;
+    height: 8px;
+    border-radius: 2px;
+    background: #b0a090;
+  }
+
+  .caret {
+    width: 8px;
+    height: 14px;
+    background: #f0ebe0;
+  }
+
+  @media (max-width: 640px) {
+    .stage { height: 200px; padding: var(--space-6) var(--space-6) 0; }
+    .stage.large { min-height: 240px; padding: var(--space-6) var(--space-6) 0; }
+  }
+</style>
