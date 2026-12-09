@@ -3,18 +3,18 @@ import { journey } from '@data/journey';
 ---
 
 <section class="section" id="journey" aria-labelledby="journey-title">
-  <div class="container layout">
-    <h2 id="journey-title" class="section-title">Journey</h2>
+  <div class="container grid-12">
+    <h2 id="journey-title" class="section-title head">Journey</h2>
 
-    <ol class="timeline" role="list">
+    <ol class="list" role="list">
       {journey.map((item) => (
         <li class:list={['item', { current: item.current }]}>
-          <p class="period">{item.period}</p>
-          <div class="content">
+          <p class="meta period">{item.period}</p>
+          <div class="what">
             <h3>{item.title}</h3>
             <p class="place">{item.place}</p>
-            <p class="detail">{item.detail}</p>
           </div>
+          <p class="detail">{item.detail}</p>
         </li>
       ))}
     </ol>
@@ -22,31 +22,27 @@ import { journey } from '@data/journey';
 </section>
 
 <style>
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: var(--space-16);
-    align-items: start;
+  .head {
+    grid-column: 1 / span 4;
+    align-self: start;
   }
 
-  .timeline {
-    border-top: 1px solid var(--line);
+  .list {
+    grid-column: 5 / -1;
+    border-top: 1px solid var(--ink);
   }
 
   .item {
-    position: relative;
     display: grid;
-    grid-template-columns: 140px minmax(0, 1fr);
+    grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1.1fr);
     gap: var(--space-6);
-    padding-block: var(--space-8);
+    padding-block: var(--space-6);
     border-bottom: 1px solid var(--line);
   }
 
   .period {
-    color: var(--ink-3);
-    font-family: var(--font-mono);
     font-size: var(--text-sm);
-    line-height: 1.75;
+    line-height: 1.9;
   }
 
   .current .period {
@@ -54,8 +50,8 @@ import { journey } from '@data/journey';
   }
 
   h3 {
-    font-size: var(--text-lg);
-    letter-spacing: -0.02em;
+    font-size: var(--text-xl);
+    line-height: 1.25;
   }
 
   .place {
@@ -65,23 +61,14 @@ import { journey } from '@data/journey';
   }
 
   .detail {
-    max-width: 56ch;
-    margin-top: var(--space-3);
     color: var(--ink-2);
+    font-size: var(--text-base);
   }
 
-  @media (max-width: 860px) {
-    .layout {
-      grid-template-columns: 1fr;
-      gap: var(--space-8);
-    }
-  }
-
-  @media (max-width: 520px) {
+  @media (max-width: 640px) {
     .item {
       grid-template-columns: 1fr;
       gap: var(--space-2);
-      padding-block: var(--space-6);
     }
   }
 </style>

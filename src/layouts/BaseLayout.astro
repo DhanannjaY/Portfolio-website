@@ -1,7 +1,9 @@
 ---
-import '@fontsource-variable/geist';
-import '@fontsource-variable/geist-mono';
-import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+// Latin-only variable fonts, self-hosted. Each file covers every weight.
+import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import geistMono from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
+import playfair from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
+import playfairItalic from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2?url';
 import '@styles/global.css';
 import { site } from '@data/site';
 
@@ -12,6 +14,16 @@ interface Props {
 
 const { title = site.title, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
+
+const face = (family: string, src: string, weight: string, style = 'normal') =>
+  `@font-face{font-family:'${family}';font-style:${style};font-display:swap;font-weight:${weight};src:url(${src}) format('woff2-variations');}`;
+
+const fontFaces = [
+  face('Geist Variable', geist, '100 900'),
+  face('Geist Mono Variable', geistMono, '100 900'),
+  face('Playfair Display Variable', playfair, '400 900'),
+  face('Playfair Display Variable', playfairItalic, '400 900', 'italic'),
+].join('');
 ---
 
 <!doctype html>
@@ -30,7 +42,10 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
 
-    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+    <!-- The hero needs these two faces first -->
+    <link rel="preload" href={playfair} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFaces}></style>
 
     <!-- Set the theme before first paint to avoid a flash -->
     <script is:inline>
@@ -47,11 +62,6 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
-
-    <script>
-      import { initSmoothScroll } from '@scripts/smooth-scroll';
-      initSmoothScroll();
-    </script>
   </body>
 </html>
 

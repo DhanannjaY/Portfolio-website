@@ -6,42 +6,46 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
-  <div class="container inner">
-    <a class="brand" href="#top">
-      <Logo size={28} />
-      <span>{site.name}</span>
-    </a>
-    <nav aria-label="Footer">
-      <ul role="list">
-        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li><a href={site.social.github.href} target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href={site.social.linkedin.href} target="_blank" rel="noopener">LinkedIn</a></li>
-      </ul>
-    </nav>
-    <p class="copyright">© {year} {site.name}</p>
+  <div class="container">
+    <div class="top">
+      <a class="brand" href="#top">
+        <Logo size={56} />
+        <span>{site.name}</span>
+      </a>
+      <nav aria-label="Footer">
+        <ul role="list">
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          <li><a href={site.social.github.href} target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href={site.social.linkedin.href} target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="meta copyright">© {year} {site.name}. Built with Astro.</p>
   </div>
 </footer>
 
 <style>
   .footer {
-    padding-block: var(--space-10);
+    padding-block: var(--space-16) var(--space-8);
     border-top: 1px solid var(--line);
   }
 
-  .inner {
+  .top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4) var(--space-8);
+    gap: var(--space-6) var(--space-8);
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-3);
-    min-height: 44px;
-    font-weight: 600;
+    gap: var(--space-4);
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
   }
 
   ul {
@@ -64,12 +68,13 @@ const year = new Date().getFullYear();
   }
 
   .copyright {
-    color: var(--ink-3);
-    font-size: var(--text-sm);
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--line);
   }
 
   @media (max-width: 640px) {
-    .inner {
+    .top {
       flex-direction: column;
       align-items: flex-start;
     }

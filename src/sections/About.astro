@@ -3,124 +3,107 @@ import { site } from '@data/site';
 import { skills } from '@data/skills';
 ---
 
-<section class="section about" id="about" aria-labelledby="about-title">
-  <div class="container layout">
-    <div class="copy">
-      <h2 id="about-title" class="section-title">About</h2>
-      <p>
-        I started programming in 2022 with Python and C. Most of my work now is on the backend: Django models,
-        REST APIs with Django REST Framework and PostgreSQL databases, with JavaScript or Tailwind CSS on the front end.
-      </p>
-      <p>
-        In 2026 I did a UI/UX design internship and worked in Figma.
-      </p>
-      <p>
-        Two of my projects come from problems around me. Sajha Samasya lets people report local infrastructure issues,
-        and the TU BCA Document Assistant checks reports against Tribhuvan University’s format.
-      </p>
-      <a class="text-link" href={site.resume} download>Download my résumé (PDF)</a>
-    </div>
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container grid-12">
+    <h2 id="about-title" class="section-title head">About</h2>
 
-    <dl class="skills" aria-label="Skills">
-      {skills.map((group) => (
-        <div class="row">
-          <dt>{group.group}</dt>
-          <dd>
-            <ul class="tags" role="list">
-              {group.items.map((item) => <li>{item}</li>)}
-            </ul>
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <div class="body">
+      <p class="statement">
+        I design interfaces in Figma and build what sits behind them: Django models, REST APIs and PostgreSQL databases.
+      </p>
+
+      <div class="copy">
+        <p>
+          I started programming in 2022 with Python and C. Most of my work now is on the backend with Django and
+          Django REST Framework, with JavaScript or Tailwind CSS on the front end.
+        </p>
+        <p>
+          In 2026 I did a UI/UX design internship, designing interfaces in Figma. Two of my projects come from problems
+          close to home: Sajha Samasya lets people report local infrastructure issues, and the TU BCA Document Assistant
+          checks reports against Tribhuvan University’s format.
+        </p>
+      </div>
+
+      <dl class="skills" aria-label="Skills">
+        {skills.map((group) => (
+          <div class="row">
+            <dt>{group.group}</dt>
+            <dd>{group.items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <a class="text-link resume" href={site.resume} download>Download my résumé (PDF)</a>
+    </div>
   </div>
 </section>
 
 <style>
-  .about {
-    background: var(--bg-alt);
-    border-block: 1px solid var(--line);
+  .head {
+    grid-column: 1 / span 4;
+    align-self: start;
   }
 
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-16);
-    align-items: start;
+  .body {
+    grid-column: 5 / -1;
+  }
+
+  .statement {
+    font-family: var(--font-serif);
+    font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
   }
 
   .copy {
     display: grid;
-    gap: var(--space-5);
-    justify-items: start;
-  }
-
-  .copy h2 {
-    margin-bottom: var(--space-3);
-  }
-
-  .copy p {
-    max-width: 54ch;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--col-gap);
+    margin-top: var(--space-10);
     color: var(--ink-2);
-    font-size: var(--text-md);
-    line-height: 1.7;
-  }
-
-  .copy .text-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
   }
 
   .skills {
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    margin-top: var(--space-16);
+    border-top: 1px solid var(--ink);
   }
 
   .row {
     display: grid;
-    grid-template-columns: 120px minmax(0, 1fr);
-    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--col-gap);
     align-items: baseline;
-    padding: var(--space-5) var(--space-6);
-  }
-
-  .row + .row {
-    border-top: 1px solid var(--line);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--line);
   }
 
   dt {
     color: var(--ink-3);
     font-size: var(--text-sm);
-    font-weight: 500;
   }
 
   dd {
     margin: 0;
   }
 
-  dd .tags li {
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    background: var(--bg-alt);
-    border-color: transparent;
+  .resume {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-8);
   }
 
-  @media (max-width: 860px) {
-    .layout {
+  @media (max-width: 900px) {
+    .copy {
       grid-template-columns: 1fr;
-      gap: var(--space-12);
+      gap: var(--space-5);
     }
   }
 
   @media (max-width: 480px) {
     .row {
       grid-template-columns: 1fr;
-      gap: var(--space-3);
-      padding: var(--space-4) var(--space-5);
+      gap: var(--space-1);
     }
   }
 </style>

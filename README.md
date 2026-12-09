@@ -1,6 +1,6 @@
 # Dhananjay Sah portfolio
 
-Personal portfolio built with [Astro](https://astro.build). Every page is rendered to static HTML at build time. The only client JavaScript is smooth scrolling, the theme toggle, the mobile menu and the contact form.
+Personal portfolio built with [Astro](https://astro.build). Every page is rendered to static HTML at build time. The only client JavaScript is the theme toggle, the mobile menu and the contact form.
 
 Live: https://www.dhananjaysah.com.np
 
@@ -23,10 +23,10 @@ Live: https://www.dhananjaysah.com.np
 ├── src/
 │   ├── pages/index.astro   The page: composes the sections
 │   ├── layouts/            BaseLayout: <head>, SEO, fonts, theme bootstrap
-│   ├── sections/           Hero, Projects, About (with skills), Journey, Contact
-│   ├── components/         Header, Footer, Logo, ThemeToggle, ProjectCard, ProjectVisual
+│   ├── sections/           Hero, Projects (Selected work), About (with skills), Journey, Contact
+│   ├── components/         Header, Footer, Logo, ThemeToggle, ProjectRow, ProjectVisual
 │   ├── data/               Content: site info, projects, skills, journey
-│   ├── scripts/            Client modules: smooth-scroll, theme, header, contact
+│   ├── scripts/            Client modules: theme, header, contact
 │   └── styles/             tokens.css (design tokens) and global.css (base + shared classes)
 ├── astro.config.mjs
 └── .github/workflows/deploy.yml
@@ -38,10 +38,11 @@ To change content (a project, a skill, a date), edit the file in `src/data/`. Co
 
 Defined in `src/styles/tokens.css`. Light and dark themes swap the same tokens via `html[data-theme]`.
 
-- **Colour:** cream `#F2EDE4`, ink `#0A0A0A`, crimson `#C1121F` (`--accent`), navy `#1B2A4A` (`--navy`, contact panel) and stone `#8C8070`. Solid fills only, no gradients or glows.
-- **Type:** Geist and Geist Mono, self-hosted variable fonts (no Google Fonts request).
+- **Colour:** cream `#F2EDE4`, ink `#0A0A0A`, crimson `#C1121F` (`--accent`), navy `#1B2A4A` (project previews) and stone `#8C8070`. Solid fills only, no gradients or glows.
+- **Type:** Playfair Display for headings (one crimson italic word per heading), Geist for body and UI, Geist Mono for metadata. Latin-only variable fonts, self-hosted (no Google Fonts request).
+- **Layout:** editorial 12-column grid (`.grid-12`), 1200px container, sections divided by hairline rules instead of cards.
 - **Spacing:** 4px base scale (`--space-*`).
-- **Motion:** 150ms ease-out for hover states, one entrance on the hero, Lenis smooth scrolling. All of it is off under `prefers-reduced-motion`.
+- **Motion:** 150ms ease-out for hover states, one entrance on the hero, native scrolling (no scroll library, no blurred sticky header). All of it is off under `prefers-reduced-motion`.
 
 ## Brand
 
