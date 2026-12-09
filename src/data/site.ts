@@ -4,12 +4,12 @@ export const site = {
   description:
     'Dhananjay Sah is a BCA student at Tribhuvan University in Nepal. He designs interfaces in Figma and builds web applications with Django and PostgreSQL.',
   url: 'https://www.dhananjaysah.com.np',
-  email: 'dhananjaysah46@gmail.com',
+  email: 'dhananjay07sah@gmail.com',
   resume: '/Resume.pdf',
   location: 'Nepal',
   social: {
     github: { label: 'GitHub', href: 'https://github.com/DhanannjaY', handle: '@DhanannjaY' },
-    linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dhananjay4s/', handle: '/in/dhananjay4s' },
+    linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/DhanannjaY', handle: '/in/DhanannjaY' },
   },
   form: {
     endpoint: 'https://api.web3forms.com/submit',
