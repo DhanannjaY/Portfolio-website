@@ -39,12 +39,11 @@ export function initHeader() {
   openButton.addEventListener('click', () => {
     dialog.showModal();
     openButton.setAttribute('aria-expanded', 'true');
-    window.dispatchEvent(new Event('scroll-lock'));
   });
 
+  // Page scrolling is locked in CSS while the dialog is open (html:has(dialog[open])).
   dialog.addEventListener('close', () => {
     openButton.setAttribute('aria-expanded', 'false');
-    window.dispatchEvent(new Event('scroll-unlock'));
   });
 
   dialog.querySelectorAll('[data-menu-close], a[href^="#"]').forEach((element) => {

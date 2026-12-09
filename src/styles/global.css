@@ -17,20 +17,11 @@ html {
   scroll-padding-top: calc(var(--header-h) + var(--space-6));
 }
 
-/* Native smooth scrolling when Lenis is not running (no JS, or reduced motion is off) */
+/* Native smooth scrolling for in-page links only; wheel and touch scrolling stay untouched. */
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.lenis) {
+  html {
     scroll-behavior: smooth;
   }
-}
-
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-stopped {
-  overflow: clip;
 }
 
 body {
@@ -38,12 +29,10 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: var(--text-base);
-  line-height: 1.6;
-  font-optical-sizing: auto;
+  font-size: var(--text-md);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 
 img,
@@ -73,10 +62,18 @@ a {
 h1,
 h2,
 h3 {
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
   text-wrap: balance;
+}
+
+/* One emphasised word per heading: crimson italic */
+h1 em,
+h2 em {
+  color: var(--accent);
+  font-style: italic;
 }
 
 p {
@@ -97,7 +94,7 @@ ol[role='list'] {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 /* Layout primitives */
@@ -106,22 +103,30 @@ ol[role='list'] {
   margin-inline: auto;
 }
 
+/* 12-column grid; children place themselves with grid-column */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+
 .section {
   padding-block: var(--section-y);
+  border-top: 1px solid var(--line);
 }
 
 .section-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--space-4) var(--space-8);
-  margin-bottom: var(--space-12);
+  margin-bottom: var(--space-16);
 }
 
 .section-title {
   font-size: var(--text-h2);
-  letter-spacing: -0.035em;
+  line-height: 1;
 }
 
 .visually-hidden {
@@ -139,79 +144,80 @@ ol[role='list'] {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-5);
+  min-height: 48px;
+  padding: 0 var(--space-6);
   border: 1px solid transparent;
   border-radius: var(--radius-full);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
   transition: background-color var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out),
-    color var(--duration) var(--ease-out), transform var(--duration) var(--ease-out);
-}
-
-.btn:active {
-  transform: scale(0.98);
+    color var(--duration) var(--ease-out);
 }
 
 .btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
   background: var(--accent);
   color: var(--on-accent);
 }
 
-.btn-primary:hover {
-  background: var(--accent-hover);
-}
-
 .btn-secondary {
-  background: var(--surface);
   border-color: var(--line-strong);
+  background: transparent;
   color: var(--ink);
 }
 
 .btn-secondary:hover {
-  border-color: var(--ink-3);
+  border-color: var(--ink);
 }
 
-.btn-lg {
-  min-height: 48px;
-  padding: 0 var(--space-6);
-  font-size: var(--text-base);
+.btn-sm {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
 }
 
 /* Text link with an underline that settles on hover */
 .text-link {
-  color: var(--accent);
   font-weight: 500;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  transition: text-decoration-color var(--duration) var(--ease-out);
+  text-underline-offset: 5px;
+  text-decoration-color: var(--line-strong);
+  transition: text-decoration-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
 }
 
 .text-link:hover {
+  color: var(--accent);
   text-decoration-color: currentColor;
 }
 
-/* Tags */
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding: 0;
-  list-style: none;
+/* Small mono metadata: dates, stacks */
+.meta {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
 }
 
-.tags li {
-  padding: 2px 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-full);
-  color: var(--ink-2);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 20px;
+@media (max-width: 900px) {
+  .grid-12 {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-10);
+  }
+
+  .grid-12 > * {
+    grid-column: 1 / -1 !important;
+  }
+
+  .section-head {
+    margin-bottom: var(--space-10);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
