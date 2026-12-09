@@ -1,0 +1,236 @@
+---
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { nav, site } from '@data/site';
+---
+
+<div class="sentinel" data-header-sentinel aria-hidden="true"></div>
+<header class="header" data-site-header>
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <Logo size={32} />
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        {nav.map((item) => (
+          <li><a href={item.href} data-nav-link>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <ThemeToggle />
+      <a class="btn btn-secondary resume" href={site.resume} download>Résumé</a>
+      <button class="menu-button" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu">
+        <span class="visually-hidden">Open menu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu" id="mobile-menu" data-menu aria-label="Menu">
+  <div class="menu-head">
+    <span class="menu-name">{site.name}</span>
+    <button class="menu-close" type="button" data-menu-close>
+      <span class="visually-hidden">Close menu</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+  </div>
+  <nav aria-label="Mobile">
+    <ul role="list" class="menu-links">
+      {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn-primary btn-lg" href={site.resume} download>Download résumé</a>
+    <a class="btn btn-secondary btn-lg" href={site.social.github.href} rel="noopener" target="_blank">GitHub ↗</a>
+  </div>
+</dialog>
+
+<script>
+  import { initHeader } from '@scripts/header';
+  initHeader();
+</script>
+
+<style>
+  .sentinel {
+    position: absolute;
+    top: 0;
+    height: 8px;
+    width: 1px;
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    backdrop-filter: saturate(160%) blur(12px);
+    transition: border-color var(--duration) var(--ease-out);
+  }
+
+  .header[data-scrolled] {
+    border-bottom-color: var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    height: var(--header-h);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .nav {
+    margin-left: auto;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-full);
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition: color var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out);
+  }
+
+  .nav a:hover {
+    color: var(--ink);
+  }
+
+  .nav a[aria-current] {
+    color: var(--ink);
+    background: var(--bg-alt);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .resume {
+    min-height: 40px;
+    padding: 0 var(--space-4);
+  }
+
+  .menu-button,
+  .menu-close {
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+    background: var(--surface);
+  }
+
+  .menu-button svg,
+  .menu-close svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+  }
+
+  /* Mobile dialog */
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-4) var(--gutter) var(--space-8);
+    border: 0;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+    animation: menu-in var(--duration-slow) var(--ease-out);
+  }
+
+  .menu::backdrop {
+    background: rgb(10 11 22 / 0.4);
+  }
+
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(-8px); }
+  }
+
+  .menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu-close {
+    display: grid;
+  }
+
+  .menu-name {
+    font-weight: 600;
+  }
+
+  .menu-links {
+    margin-top: var(--space-4);
+  }
+
+  .menu-links a {
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .menu-foot {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: auto;
+  }
+
+  @media (max-width: 760px) {
+    .nav,
+    .resume {
+      display: none;
+    }
+
+    .actions {
+      margin-left: auto;
+    }
+
+    .menu-button {
+      display: grid;
+    }
+  }
+</style>
