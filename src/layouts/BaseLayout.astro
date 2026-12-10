@@ -1,9 +1,7 @@
 ---
-// Latin-only variable fonts, self-hosted. Each file covers every weight.
+// Two families (Playfair Display for headings, Geist for text), Latin-only variable fonts, self-hosted.
 import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
-import geistMono from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
 import playfair from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
-import playfairItalic from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2?url';
 import '@styles/global.css';
 import { site } from '@data/site';
 
@@ -20,9 +18,7 @@ const face = (family: string, src: string, weight: string, style = 'normal') =>
 
 const fontFaces = [
   face('Geist Variable', geist, '100 900'),
-  face('Geist Mono Variable', geistMono, '100 900'),
   face('Playfair Display Variable', playfair, '400 900'),
-  face('Playfair Display Variable', playfairItalic, '400 900', 'italic'),
 ].join('');
 ---
 
@@ -60,28 +56,6 @@ const fontFaces = [
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
     <slot />
   </body>
 </html>
-
-<style>
-  .skip-link {
-    position: fixed;
-    top: var(--space-3);
-    left: var(--space-4);
-    z-index: 100;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-sm);
-    background: var(--ink);
-    color: var(--bg);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    transform: translateY(-200%);
-    transition: transform var(--duration) var(--ease-out);
-  }
-
-  .skip-link:focus {
-    transform: none;
-  }
-</style>

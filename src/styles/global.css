@@ -1,10 +1,19 @@
 @import './tokens.css';
 
-/* Reset */
+/*
+  One 1280px wrap with equal edges, a fixed opaque header,
+  and sections at least one screen tall that grow with their content.
+*/
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
 }
 
 * {
@@ -14,23 +23,17 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + var(--space-6));
-}
-
-/* Native smooth scrolling for in-page links only; wheel and touch scrolling stay untouched. */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  /* An anchor jump lands on a screen tile; scrolling stays native. */
+  scroll-padding-top: 0;
+  scroll-behavior: auto;
 }
 
 body {
-  min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: var(--text-md);
-  line-height: 1.65;
+  font-size: var(--t-body);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -63,17 +66,26 @@ h1,
 h2,
 h3 {
   font-family: var(--font-serif);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-weight: var(--display-weight);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-wrap: balance;
+  hyphens: manual;
 }
 
-/* One emphasised word per heading: crimson italic */
-h1 em,
-h2 em {
-  color: var(--accent);
-  font-style: italic;
+h1 {
+  font-size: var(--t-h1);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: var(--t-h2);
+}
+
+h3 {
+  font-size: var(--t-h3);
+  line-height: 1.2;
 }
 
 p {
@@ -91,42 +103,11 @@ ol[role='list'] {
   color: var(--on-accent);
 }
 
+/* Focus: a 2px ring in the action colour, never animated */
 :focus-visible {
   outline: 2px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* Layout primitives */
-.container {
-  width: min(100% - var(--gutter) * 2, var(--container));
-  margin-inline: auto;
-}
-
-/* 12-column grid; children place themselves with grid-column */
-.grid-12 {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-}
-
-.section {
-  padding-block: var(--section-y);
-  border-top: 1px solid var(--line);
-}
-
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-8);
-  margin-bottom: var(--space-16);
-}
-
-.section-title {
-  font-size: var(--text-h2);
-  line-height: 1;
+  outline-offset: 2px;
+  transition: none;
 }
 
 .visually-hidden {
@@ -138,85 +119,226 @@ ol[role='list'] {
   white-space: nowrap;
 }
 
-/* Buttons */
+.muted {
+  color: var(--muted);
+}
+
+.lead {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  max-width: 42ch;
+}
+
+.t-small {
+  font-size: var(--t-small);
+}
+
+/* The wrap: one set of edges for the header, every section and the footer */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--gut), 1280px);
+  margin-inline: auto;
+}
+
+/* 12 columns, 24px gutter (12 on a phone) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+/* Sections: the hero fills the first screen, the rest take the height of their content */
+main > section,
+footer.closing {
+  position: relative;
+  padding: var(--section-y) 0;
+}
+
+main > .hero {
+  min-height: 100svh;
+  padding: var(--padt) 0 var(--hpadb);
+}
+
+/* A split: text and a picture side by side */
+.split {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.split__text {
+  grid-column: 1 / span 5;
+}
+
+.split__media {
+  grid-column: 7 / -1;
+  min-height: 420px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.split__media > .stage.stage {
+  border-radius: 0;
+}
+
+@media (max-width: 1023px) {
+  .split {
+    min-height: 0;
+    grid-template-rows: auto;
+    row-gap: var(--s-6);
+  }
+
+  .split__text,
+  .split__media {
+    grid-column: 1 / -1;
+  }
+
+  .split__media {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 639px) {
+  .split__media {
+    min-height: 260px;
+    border-radius: var(--r-md);
+  }
+}
+
+/* The page's one dark band (the projects) */
+.ground-inverse {
+  --bg: #0e0e0e;
+  --surface: #1a1a1a;
+  --ink: #f2ede4;
+  --ink-2: #cfc6b8;
+  --ink-3: #a39888;
+  --muted: #a39888;
+  --line: #2e2b27;
+  --line-strong: #4a4640;
+  --accent: #ef4444;
+  --focus: #f87171;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:root[data-theme='dark'] .ground-inverse {
+  --bg: #1a1815;
+  --surface: #24211d;
+  --line: #34302a;
+  --line-strong: #4f4940;
+}
+
+/* Buttons: one filled primary; the secondary is an underlined text link */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  min-height: 48px;
-  padding: 0 var(--space-6);
+  gap: var(--s-2);
+  min-height: var(--btn-h);
+  padding: 0 var(--s-5);
   border: 1px solid transparent;
-  border-radius: var(--radius-full);
-  font-size: var(--text-base);
+  border-radius: var(--r-btn);
+  font-size: var(--t-body);
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  transition: background-color var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out),
-    color var(--duration) var(--ease-out);
+  transition: background-color var(--m-out) var(--ease), border-color var(--m-out) var(--ease),
+    color var(--m-out) var(--ease), transform var(--m-out) var(--ease);
 }
 
-.btn-primary {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.btn-primary:hover {
+.btn--primary {
   background: var(--accent);
   color: var(--on-accent);
 }
 
-.btn-secondary {
-  border-color: var(--line-strong);
-  background: transparent;
+.btn--secondary {
+  padding-inline: 0;
+  background: none;
   color: var(--ink);
-}
-
-.btn-secondary:hover {
-  border-color: var(--ink);
-}
-
-.btn-sm {
-  min-height: 40px;
-  padding: 0 var(--space-4);
-  font-size: var(--text-sm);
-}
-
-/* Text link with an underline that settles on hover */
-.text-link {
-  font-weight: 500;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
+  text-underline-offset: 6px;
   text-decoration-color: var(--line-strong);
-  transition: text-decoration-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
 }
 
-.text-link:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-6);
 }
 
-/* Small mono metadata: dates, stacks */
-.meta {
-  color: var(--ink-3);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: 1.6;
+/* A section's heading column and body column */
+.sec-head {
+  grid-column: 1 / span 4;
 }
 
-@media (max-width: 900px) {
-  .grid-12 {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-10);
+.sec-body {
+  grid-column: 5 / -1;
+}
+
+@media (max-width: 1023px) {
+  .sec-head,
+  .sec-body {
+    grid-column: 1 / -1;
   }
 
-  .grid-12 > * {
-    grid-column: 1 / -1 !important;
+  .sec-body {
+    margin-top: var(--s-6);
+  }
+}
+
+/* Hover and press: fine pointers only */
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover {
+    background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+    transition-duration: var(--m-in);
   }
 
-  .section-head {
-    margin-bottom: var(--space-10);
+  .btn--secondary:hover {
+    text-decoration-color: currentColor;
+    transition-duration: var(--m-in);
+  }
+}
+
+.btn:active {
+  transform: scale(0.98);
+  transition-duration: var(--m-press);
+}
+
+/* Links in running text: a faint hairline at rest, an ink line drawn left to right on hover */
+.link {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) no-repeat 0 100% / 100% 1px;
+  padding-bottom: 2px;
+  transition: background-size var(--m-out) var(--ease);
+}
+
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 1px, 100% 1px;
+  transition-duration: var(--m-in);
+}
+
+/* Nav and footer words: no line at rest, a 1px line drawn under the word on hover */
+.m-link {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(50% + 0.8em) / 0 1px;
+  transition: color var(--m-out) var(--ease), background-size var(--m-out) var(--ease);
+}
+
+.m-link:hover,
+.m-link:focus-visible {
+  color: var(--ink);
+  background-size: 100% 1px;
+  transition-duration: var(--m-in);
+}
+
+@media (max-width: 639px) {
+  .btn-row .btn {
+    flex: 1 1 100%;
+  }
+
+  .btn-row .btn--secondary {
+    flex: 0 0 auto;
   }
 }
 
@@ -226,6 +348,12 @@ ol[role='list'] {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-property: opacity, color, background-color, border-color, text-decoration-color !important;
   }
+}
+
+/* The logo's near-black tile gets a faint ring on the dark theme, so it doesn't vanish into the page */
+:root[data-theme='dark'] .logo rect {
+  stroke: rgb(242 237 228 / 0.18);
+  stroke-width: 2;
 }

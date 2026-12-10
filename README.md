@@ -23,8 +23,8 @@ Live: https://www.dhananjaysah.com.np
 ├── src/
 │   ├── pages/index.astro   The page: composes the sections
 │   ├── layouts/            BaseLayout: <head>, SEO, fonts, theme bootstrap
-│   ├── sections/           Hero, Projects (Selected work), About (with skills), Journey, Contact
-│   ├── components/         Header, Footer, Logo, ThemeToggle, ProjectRow, ProjectVisual
+│   ├── sections/           Hero, Projects, Journey (education and work), About (with skills)
+│   ├── components/         Header, Footer (contact form and links), Logo, ThemeToggle, ProjectVisual
 │   ├── data/               Content: site info, projects, skills, journey
 │   ├── scripts/            Client modules: theme, header, contact
 │   └── styles/             tokens.css (design tokens) and global.css (base + shared classes)
@@ -39,14 +39,14 @@ To change content (a project, a skill, a date), edit the file in `src/data/`. Co
 Defined in `src/styles/tokens.css`. Light and dark themes swap the same tokens via `html[data-theme]`.
 
 - **Colour:** cream `#F2EDE4`, ink `#0A0A0A`, crimson `#C1121F` (`--accent`), navy `#1B2A4A` (project previews) and stone `#8C8070`. Solid fills only, no gradients or glows.
-- **Type:** Playfair Display for headings (one crimson italic word per heading), Geist for body and UI, Geist Mono for metadata. Latin-only variable fonts, self-hosted (no Google Fonts request).
-- **Layout:** editorial 12-column grid (`.grid-12`), 1200px container, sections divided by hairline rules instead of cards.
-- **Spacing:** 4px base scale (`--space-*`).
-- **Motion:** 150ms ease-out for hover states, one entrance on the hero, native scrolling (no scroll library, no blurred sticky header). All of it is off under `prefers-reduced-motion`.
+- **Type:** Playfair Display for headings, Geist for body and UI. Latin-only variable fonts, self-hosted (no Google Fonts request).
+- **Layout:** 12-column grid (`.grid`) inside a 1280px `.wrap`. The hero fills the first screen; the projects sit on one dark band.
+- **Spacing:** scale of 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`--s-1` to `--s-10`).
+- **Motion:** 150ms hover, 90ms press, one entrance on the hero, native scrolling (no scroll library, no blurred header). Off under `prefers-reduced-motion`.
 
 ## Brand
 
-The icon is a "Ds" monogram in Playfair Display Italic: a cream D and crimson s on a navy tile, drawn as SVG paths. `src/components/Logo.astro` draws it inline and `public/favicon/favicon.svg` is the standalone file.
+The icon is a "Dj" monogram in Bodoni Moda Italic (SIL Open Font License): a cream D and crimson j on a near-black tile, drawn as SVG paths, so no font file ships for it. `src/components/Logo.astro` draws it inline and `public/favicon/favicon.svg` is the standalone file.
 
 The site has no social preview image or search structured data on purpose.
 
