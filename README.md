@@ -1,57 +1,134 @@
-# Dhananjay Sah portfolio
+# Dhananjay Sah · Portfolio
 
-Personal portfolio built with [Astro](https://astro.build). Every page is rendered to static HTML at build time. The only client JavaScript is the theme toggle, the mobile menu and the contact form.
+[![Deploy to GitHub Pages](https://github.com/dhananjaysah46/Portfolio-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/dhananjaysah46/Portfolio-website/actions/workflows/deploy.yml)
 
-Live: https://www.dhananjaysah.com.np
+The source of [www.dhananjaysah.com.np](https://www.dhananjaysah.com.np), my personal portfolio. I'm a web developer and UI designer in Nepal, studying for a BCA at Tribhuvan University.
 
-## Commands
+The site is a single page built with [Astro](https://astro.build) and rendered to static HTML at build time. It ships three small client scripts (theme toggle, mobile menu, contact form) and no framework runtime.
 
-| Command           | What it does                                  |
-| ----------------- | --------------------------------------------- |
-| `npm install`     | Install dependencies (Node 22.23+)            |
-| `npm run dev`     | Dev server at `http://localhost:4321`         |
-| `npm run build`   | Type-check, then build the site into `dist/`  |
-| `npm run preview` | Serve the built `dist/` locally               |
+## Contents
+
+- [What's on the page](#whats-on-the-page)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Project structure](#project-structure)
+- [Editing content](#editing-content)
+- [Design](#design)
+- [Deployment](#deployment)
+- [Contact](#contact)
+
+## What's on the page
+
+| Section   | Content                                                                 |
+| --------- | ----------------------------------------------------------------------- |
+| Hero      | Who I am and what I build, with links to the contact form and résumé    |
+| Projects  | Six projects, each linking to its source code on GitHub                 |
+| Education | Internship, self-taught web development, BCA degree and first programs  |
+| About     | Background and skills grouped by area                                   |
+| Contact   | A message form, my email address and links to GitHub and LinkedIn       |
+
+## Tech stack
+
+- **Framework:** Astro 7 (static output), TypeScript in strict mode
+- **Styling:** plain CSS with custom properties; no CSS framework
+- **Fonts:** Playfair Display and Geist, self-hosted through Fontsource (Latin subset only)
+- **Contact form:** [Web3Forms](https://web3forms.com)
+- **Hosting:** GitHub Pages, deployed by GitHub Actions
+
+## Getting started
+
+Requires **Node.js 22.23.4 or later**.
+
+```bash
+git clone https://github.com/dhananjaysah46/Portfolio-website.git
+cd Portfolio-website
+npm install
+npm run dev
+```
+
+The dev server runs at `http://localhost:4321`.
+
+| Command           | Action                                              |
+| ----------------- | --------------------------------------------------- |
+| `npm run dev`     | Start the dev server with hot reload                |
+| `npm run check`   | Type-check the project with `astro check`           |
+| `npm run build`   | Type-check, then build the site into `dist/`        |
+| `npm run preview` | Serve the built `dist/` folder locally              |
 
 ## Project structure
 
-```
-├── public/                 Copied to the site root as-is
-│   ├── CNAME, robots.txt, sitemap.xml
+```text
+.
+├── .github/workflows/
+│   └── deploy.yml          Build and deploy to GitHub Pages on every push to main
+├── public/                 Served from the site root as-is
+│   ├── favicon/            SVG, ICO and PNG icons, web app manifest
+│   ├── CNAME               Custom domain for GitHub Pages
 │   ├── Resume.pdf
-│   └── favicon/            SVG, ICO and PNG icons generated from the monogram
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── src/
-│   ├── pages/index.astro   The page: composes the sections
-│   ├── layouts/            BaseLayout: <head>, SEO, fonts, theme bootstrap
-│   ├── sections/           Hero, Projects, Journey (education and work), About (with skills)
-│   ├── components/         Header, Footer (contact form and links), Logo, ThemeToggle, ProjectVisual
-│   ├── data/               Content: site info, projects, skills, journey
-│   ├── scripts/            Client modules: theme, header, contact
-│   └── styles/             tokens.css (design tokens) and global.css (base + shared classes)
+│   ├── components/         Header, Footer (contact form), Logo, ThemeToggle, ProjectVisual
+│   ├── data/               Site content: contact details, projects, skills, education
+│   ├── layouts/            BaseLayout: <head>, metadata, fonts, theme set before first paint
+│   ├── pages/index.astro   The page, composed from the sections
+│   ├── scripts/            Client scripts: theme, header menu, contact form
+│   ├── sections/           Hero, Projects, Journey, About
+│   └── styles/             tokens.css (design tokens) and global.css (base styles)
 ├── astro.config.mjs
-└── .github/workflows/deploy.yml
+├── package.json
+└── tsconfig.json
 ```
 
-To change content (a project, a skill, a date), edit the file in `src/data/`. Components read from there.
+## Editing content
 
-## Design system
+All text lives in `src/data/`. The components read from these files, so most updates don't touch any markup.
 
-Defined in `src/styles/tokens.css`. Light and dark themes swap the same tokens via `html[data-theme]`.
+| File          | What it holds                                                         |
+| ------------- | --------------------------------------------------------------------- |
+| `site.ts`     | Name, URL, email, social links, navigation, résumé path, form settings |
+| `projects.ts` | Each project's name, summary, stack, repository link and preview style |
+| `journey.ts`  | Education and work entries, newest first                              |
+| `skills.ts`   | Skills, grouped by area                                               |
 
-- **Colour:** cream `#F2EDE4`, ink `#0A0A0A`, crimson `#C1121F` (`--accent`), navy `#1B2A4A` (project previews) and stone `#8C8070`. Solid fills only, no gradients or glows.
-- **Type:** Playfair Display for headings, Geist for body and UI. Latin-only variable fonts, self-hosted (no Google Fonts request).
-- **Layout:** 12-column grid (`.grid`) inside a 1280px `.wrap`. The hero fills the first screen; the projects sit on one dark band.
-- **Spacing:** scale of 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`--s-1` to `--s-10`).
-- **Motion:** 150ms hover, 90ms press, one entrance on the hero, native scrolling (no scroll library, no blurred header). Off under `prefers-reduced-motion`.
+To replace the résumé, overwrite `public/Resume.pdf` and keep the file name.
 
-## Brand
+## Design
 
-The icon is a "Dj" monogram in Bodoni Moda Italic (SIL Open Font License): a cream D and crimson j on a near-black tile, drawn as SVG paths, so no font file ships for it. `src/components/Logo.astro` draws it inline and `public/favicon/favicon.svg` is the standalone file.
+Design tokens live in `src/styles/tokens.css`. The light and dark themes swap the same tokens through `html[data-theme]`. The site follows the visitor's system setting until they choose a theme, and it remembers that choice.
 
-The site has no social preview image or search structured data on purpose.
+- **Colour:** cream `#F2EDE4`, ink `#0A0A0A`, crimson `#C1121F` for the main action, navy `#1B2A4A` in the project previews
+- **Type:** Playfair Display for headings, Geist for body text and interface
+- **Layout:** a 12-column grid in a 1280px container. The hero fills the first screen, and the projects sit on one dark band.
+- **Spacing:** one scale, 4 to 128px (`--s-1` to `--s-10`)
+- **Motion:** 150ms hover states, a press response on buttons and one entrance animation on the hero. Scrolling is native. Animations are off when the visitor prefers reduced motion.
+- **Project previews:** each project's screen is drawn in CSS (`ProjectVisual.astro`), so the page loads no screenshots
+
+The logo is a "Dj" monogram in Bodoni Moda Italic, a cream D and a crimson j on a near-black tile. It's drawn as SVG paths, so no font file ships for it. `src/components/Logo.astro` renders it inline and `public/favicon/favicon.svg` is the standalone file.
+
+The site has no social preview image and no structured data, on purpose.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds the site and publishes `dist/` to GitHub Pages on every push to `main`. In the repository settings, under **Pages → Build and deployment → Source**, choose **GitHub Actions**.
+Every push to `main` runs `.github/workflows/deploy.yml`, which installs dependencies, builds the site and publishes `dist/` to GitHub Pages.
 
-The contact form posts to Web3Forms with the access key in `src/data/site.ts`.
+To set it up on a fork:
+
+1. In the repository settings, open **Pages** and set **Source** to **GitHub Actions**.
+2. Change `public/CNAME` and the `site` value in `astro.config.mjs` to your domain, or delete `CNAME` to use the default `github.io` address.
+3. Change `url` in `src/data/site.ts` and the addresses in `public/robots.txt` and `public/sitemap.xml` to match.
+
+### Contact form
+
+The form posts to Web3Forms. The access key in `src/data/site.ts` is meant to be public: it only lets the form deliver messages to the inbox it was created for. To receive messages yourself, create a key at [web3forms.com](https://web3forms.com) and replace `form.accessKey`.
+
+## Contact
+
+- Website: [dhananjaysah.com.np](https://www.dhananjaysah.com.np)
+- Email: [dhananjay07sah@gmail.com](mailto:dhananjay07sah@gmail.com)
+- LinkedIn: [in/dhananjay4s](https://www.linkedin.com/in/dhananjay4s/)
+- GitHub: [@DhanannjaY](https://github.com/DhanannjaY)
+
+## Credits
+
+The fonts (Playfair Display, Geist and Bodoni Moda) are under the SIL Open Font License 1.1. The content, résumé and logo are © Dhananjay Sah.
