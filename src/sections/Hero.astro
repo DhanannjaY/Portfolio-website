@@ -1,144 +1,92 @@
 ---
-import { site } from '@data/site';
+/*
+  Hero: text on the left, the Expense Manager's main screen (drawn in CSS) on the right.
+  One entrance on load; none under reduced motion.
+*/
+import ProjectVisual from '@components/ProjectVisual.astro';
+import { primaryAction, site } from '@data/site';
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="container">
-    <h1 id="hero-title" class="title">I <em>design</em> and build web applications.</h1>
-
-    <div class="intro grid-12">
-      <p class="lead">
-        I’m {site.name}, a BCA student in {site.location}. I design the interface in Figma, then build the
-        database, REST API and front end behind it with Django and PostgreSQL.
+  <div class="wrap grid split hero__grid">
+    <div class="split__text hero__text">
+      <p class="hero__notice t-small">BCA student at Tribhuvan University, 2023 to 2027</p>
+      <h1 id="hero-title">Web developer and UI designer in Nepal</h1>
+      <p class="hero__lead lead">
+        I design interfaces in Figma, then build the database, REST API and front end behind them with Django and
+        PostgreSQL.
       </p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#work">See my work</a>
-        <a class="btn btn-secondary" href={site.resume} download>Download résumé</a>
+      <div class="btn-row hero__actions">
+        <a class="btn btn--primary" href={primaryAction.href}>{primaryAction.label}</a>
+        <a class="btn btn--secondary" href={site.resume} download>Download résumé</a>
       </div>
     </div>
 
-    <dl class="facts">
-      <div>
-        <dt>Based in</dt>
-        <dd>{site.location}</dd>
-      </div>
-      <div>
-        <dt>Studying</dt>
-        <dd>BCA, Tribhuvan University</dd>
-      </div>
-      <div>
-        <dt>Works with</dt>
-        <dd>Figma, Django, PostgreSQL</dd>
-      </div>
-    </dl>
+    <div class="split__media hero__media" aria-hidden="true">
+      <ProjectVisual kind="finance" large />
+    </div>
   </div>
 </section>
 
 <style>
-  .hero {
-    padding-block: clamp(64px, 10vw, 136px) clamp(56px, 7vw, 96px);
+  .hero__grid {
+    min-height: calc(100svh - var(--padt) - var(--hpadb));
   }
 
-  .title {
-    max-width: 13ch;
-    font-size: var(--text-display);
-    font-weight: 500;
-    line-height: 0.95;
-    letter-spacing: -0.025em;
-  }
-
-  .intro {
-    align-items: end;
-    margin-top: clamp(40px, 6vw, 72px);
-  }
-
-  .lead {
-    grid-column: 1 / span 6;
-    max-width: 48ch;
+  .hero__notice {
     color: var(--ink-2);
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-    line-height: 1.6;
+    line-height: 1;
   }
 
-  .cta {
-    grid-column: 8 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: var(--space-3);
+  h1 {
+    margin-top: var(--s-4);
   }
 
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: clamp(56px, 8vw, 112px);
-    border-top: 1px solid var(--ink);
+  .hero__lead {
+    margin-top: var(--s-5);
+    color: var(--ink-2);
   }
 
-  .facts > div {
-    padding: var(--space-5) var(--space-6) 0;
+  .hero__actions {
+    margin-top: var(--s-6);
   }
 
-  .facts > div:first-child {
-    padding-left: 0;
+  /* Small laptops: the text takes six columns so the heading keeps whole phrases */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .hero__text {
+      grid-column: 1 / span 6;
+    }
   }
 
-  .facts > div + div {
-    border-left: 1px solid var(--line);
-  }
-
-  dt {
-    color: var(--ink-3);
-    font-size: var(--text-sm);
-  }
-
-  dd {
-    margin: var(--space-1) 0 0;
-    font-family: var(--font-serif);
-    font-size: var(--text-xl);
-    line-height: 1.3;
-  }
-
-  /* The one entrance animation on the page */
-  @media (prefers-reduced-motion: no-preference) {
-    .container > * {
-      animation: rise 700ms var(--ease-out) both;
+  @media (max-width: 1023px) {
+    .hero__grid {
+      grid-template-rows: auto minmax(0, 1fr);
     }
 
-    .intro { animation-delay: 80ms; }
-    .facts { animation-delay: 160ms; }
+    .hero__text {
+      max-width: 640px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__text > * {
+      animation: rise 520ms var(--m-ease-enter) both;
+    }
+
+    .hero__text > :nth-child(2) { animation-delay: 60ms; }
+    .hero__text > :nth-child(3) { animation-delay: 120ms; }
+    .hero__text > :nth-child(4) { animation-delay: 180ms; }
+
+    .hero__media {
+      animation: settle 800ms var(--m-ease-enter) both;
+    }
 
     @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-    }
-  }
-
-  @media (max-width: 900px) {
-    .cta {
-      justify-content: flex-start;
+      from { opacity: 0; transform: translateY(12px); }
     }
 
-    .facts {
-      grid-template-columns: 1fr;
-    }
-
-    .facts > div,
-    .facts > div:first-child {
-      padding: var(--space-4) 0;
-    }
-
-    .facts > div + div {
-      border-left: 0;
-      border-top: 1px solid var(--line);
-    }
-  }
-
-  @media (max-width: 480px) {
-    .cta .btn {
-      flex: 1 1 100%;
+    @keyframes settle {
+      from { opacity: 0; transform: scale(0.98); }
     }
   }
 </style>

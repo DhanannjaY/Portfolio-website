@@ -1,82 +1,302 @@
 ---
 import Logo from './Logo.astro';
-import { nav, site } from '@data/site';
+import { nav, primaryAction, site } from '@data/site';
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
-  <div class="container">
-    <div class="top">
-      <a class="brand" href="#top">
-        <Logo size={56} />
-        <span>{site.name}</span>
-      </a>
-      <nav aria-label="Footer">
-        <ul role="list">
-          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-          <li><a href={site.social.github.href} target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><a href={site.social.linkedin.href} target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        </ul>
-      </nav>
+<footer class="closing" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="close grid">
+      <div class="close__text">
+        <h2 id="contact-title">Send a message about a role or project</h2>
+        <p class="direct">Or email <a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+
+      <form class="form" method="post" action={site.form.endpoint} data-contact-form novalidate>
+        <input type="hidden" name="access_key" value={site.form.accessKey} />
+        <input type="hidden" name="subject" value="New message from dhananjaysah.com.np" />
+
+        <div class="pair">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="cf-name-error" />
+            <p class="field__error" id="cf-name-error" data-error-for="cf-name"></p>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error" />
+            <p class="field__error" id="cf-email-error" data-error-for="cf-email"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="3" required minlength="10" maxlength="1000" aria-describedby="cf-message-error"></textarea>
+          <p class="field__error" id="cf-message-error" data-error-for="cf-message"></p>
+        </div>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="cf-botcheck">Leave this field empty</label>
+          <input id="cf-botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="send">
+          <button class="btn btn--primary" type="submit">{primaryAction.label}</button>
+          <p class="form__status t-small" role="status" data-form-status></p>
+        </div>
+      </form>
     </div>
-    <p class="meta copyright">© {year} {site.name}. Built with Astro.</p>
+
+    <div class="links">
+      <div class="cols grid">
+        <a class="brand" href="#top">
+          <Logo size={48} />
+          <span>{site.name}</span>
+        </a>
+        <div class="col col--1">
+          <h3>On this page</h3>
+          <ul role="list">
+            {nav.map((item) => <li><a class="m-link" href={item.href}>{item.label}</a></li>)}
+          </ul>
+        </div>
+        <div class="col col--2">
+          <h3>Elsewhere</h3>
+          <ul role="list">
+            <li><a class="m-link" href={site.social.github.href} target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a class="m-link" href={site.social.linkedin.href} target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a class="m-link" href={site.resume} download>Résumé (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal t-small">
+        <span>© {year} {site.name}</span>
+      </p>
+    </div>
   </div>
 </footer>
 
+<script>
+  import { initContactForm } from '@scripts/contact';
+  initContactForm();
+</script>
+
 <style>
-  .footer {
-    padding-block: var(--space-16) var(--space-8);
+  .closing {
+    padding-bottom: var(--s-6);
+  }
+
+  .closing > .wrap {
+    display: grid;
+    gap: var(--s-10);
+  }
+
+  /* Row 1: the close */
+  .close__text {
+    grid-column: 1 / span 5;
+  }
+
+  .direct {
+    margin-top: var(--s-5);
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+
+  .direct .link {
+    color: var(--ink);
+  }
+
+  .form {
+    grid-column: 7 / -1;
+    display: grid;
+    gap: var(--s-4);
+    align-self: start;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gutter);
+  }
+
+  .field {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+  }
+
+  label {
+    font-size: var(--t-small);
+    font-weight: 500;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+    transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease);
+  }
+
+  textarea {
+    min-height: 104px;
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--accent);
+  }
+
+  .field__error {
+    color: var(--accent);
+    font-size: var(--t-small);
+  }
+
+  .field__error:empty {
+    display: none;
+  }
+
+  .honeypot {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-5);
+  }
+
+  .send .btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .form__status {
+    color: var(--ink-2);
+  }
+
+  /* Row 2: the links */
+  .links {
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .cols {
+    padding-top: var(--s-5);
     border-top: 1px solid var(--line);
   }
 
-  .top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-6) var(--space-8);
-  }
-
   .brand {
+    grid-column: 1 / span 6;
     display: inline-flex;
     align-items: center;
-    gap: var(--space-4);
+    align-self: start;
+    gap: var(--s-4);
     font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-    font-weight: 500;
+    font-size: var(--t-h3);
     letter-spacing: -0.015em;
   }
 
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-6);
+  .col--1 {
+    grid-column: 7 / span 3;
   }
 
-  ul a {
+  .col--2 {
+    grid-column: 10 / -1;
+  }
+
+  .col h3 {
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--t-label);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .col ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-5);
+  }
+
+  .col a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     color: var(--ink-2);
-    font-size: var(--text-sm);
-    transition: color var(--duration) var(--ease-out);
+    font-size: 15px;
   }
 
-  ul a:hover {
-    color: var(--ink);
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-6);
+    color: var(--muted);
   }
 
-  .copyright {
-    margin-top: var(--space-12);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--line);
+  @media (max-width: 1023px) {
+    .close__text,
+    .form {
+      grid-column: 1 / -1;
+    }
+
+    .close__text {
+      max-width: 640px;
+    }
+
+    .form {
+      margin-top: var(--s-6);
+    }
+
+    .brand {
+      grid-column: 1 / -1;
+      margin-bottom: var(--s-4);
+    }
+
+    .col--1 {
+      grid-column: 1 / span 6;
+    }
+
+    .col--2 {
+      grid-column: 7 / -1;
+    }
   }
 
-  @media (max-width: 640px) {
-    .top {
-      flex-direction: column;
-      align-items: flex-start;
+  @media (max-width: 639px) {
+    .closing > .wrap {
+      gap: var(--s-8);
+    }
+
+    .pair {
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
+
+    .send .btn {
+      flex: 1 1 100%;
+    }
+
+    .col--1,
+    .col--2 {
+      grid-column: 1 / -1;
+    }
+
+    .col--2 {
+      margin-top: var(--s-4);
     }
   }
 </style>

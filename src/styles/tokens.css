@@ -40,48 +40,71 @@
   /* Type */
   --font-serif: 'Playfair Display Variable', 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --font-mono: var(--font-sans);  /* no third family: metadata uses the text face */
 
-  --text-xs: 0.8125rem;  /* 13 */
-  --text-sm: 0.875rem;   /* 14 */
-  --text-base: 1rem;     /* 16 */
-  --text-md: 1.0625rem;  /* 17 */
-  --text-lg: 1.25rem;    /* 20 */
-  --text-xl: 1.5rem;     /* 24 */
-  --text-h3: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
-  --text-h2: clamp(2.5rem, 1.6rem + 3.5vw, 4.5rem);
-  --text-display: clamp(3.25rem, 1.8rem + 6.6vw, 8.5rem);
+  /* Type scale (1440 / 390): h1 72/40, h2 48/30, h3 28/24, lead 20/18, body 16, small 14, label 13 */
+  --t-h1: clamp(40px, 3.05vw + 28px, 72px);
+  --t-h2: clamp(30px, 1.71vw + 23.3px, 48px);
+  --t-h3: clamp(22px, 0.6vw + 19.4px, 28px);
+  --t-lead: clamp(18px, 0.2vw + 17px, 20px);
+  --t-body: 16px;
+  --t-small: 14px;
+  --t-label: 13px;
+  --display-weight: 400;
 
-  /* Space (4px base) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-20: 80px;
-  --space-24: 96px;
-  --space-32: 128px;
+  /* Space scale 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
 
-  --section-y: clamp(80px, 11vw, 144px);
-  --container: 1200px;
-  --gutter: 32px;
-  --col-gap: 32px;
-  --header-h: 72px;
+  /* Rhythm: each section is at least one screen */
+  --nav: 72px;
+  --padt: 120px;   /* the header plus 48: every h2 and the h1 sit here */
+  --padb: 72px;
+  --section-y: clamp(80px, 4vw + 48px, 128px);
+  --hpadb: 64px;
+  --gut: 80px;     /* the wrap's side margin: 1280 wide */
+  --gutter: 24px;  /* the grid gap */
 
-  /* Shape */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-full: 999px;
+  /* Shape: block buttons, soft frames */
+  --r-btn: 2px;
+  --btn-h: 48px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration: 150ms;
-  --duration-slow: 300ms;
+  /* Motion: hover in 150ms, out 120ms, press 90ms */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+
+  --muted: var(--ink-3);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root {
+    --gut: 48px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --nav: 56px;
+    --padt: 96px;
+    --padb: 48px;
+    --hpadb: 24px;
+    --gut: 24px;
+    --gutter: 12px;
+  }
 }
 
 :root[data-theme='dark'] {
@@ -104,18 +127,4 @@
   --navy-2: #5878b8;
   --on-accent: #0e0e0e;
   --focus: #f87171;
-}
-
-@media (max-width: 900px) {
-  :root {
-    --gutter: 24px;
-    --col-gap: 24px;
-  }
-}
-
-@media (max-width: 640px) {
-  :root {
-    --gutter: 20px;
-    --header-h: 64px;
-  }
 }

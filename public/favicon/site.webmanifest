@@ -1,6 +1,6 @@
 {
   "name": "Dhananjay Sah | Portfolio",
-  "short_name": "DJ",
+  "short_name": "Dhananjay",
   "description": "BCA student at Tribhuvan University. Designs interfaces in Figma and builds web applications with Django and PostgreSQL.",
   "start_url": "/",
   "display": "standalone",
@@ -20,7 +20,7 @@
       "purpose": "any"
     },
     {
-      "src": "favicon-512x512.png",
+      "src": "maskable-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

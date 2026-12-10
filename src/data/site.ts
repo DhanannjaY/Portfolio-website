@@ -9,7 +9,7 @@ export const site = {
   location: 'Nepal',
   social: {
     github: { label: 'GitHub', href: 'https://github.com/DhanannjaY', handle: '@DhanannjaY' },
-    linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/DhanannjaY', handle: '/in/DhanannjaY' },
+    linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dhananjay4s/', handle: '/in/dhananjay4s' },
   },
   form: {
     endpoint: 'https://api.web3forms.com/submit',
@@ -17,9 +17,12 @@ export const site = {
   },
 } as const;
 
+// The main action: the same words in the nav, the hero, the form and the close.
+export const primaryAction = { label: 'Send a message', href: '#contact' } as const;
+
 export const nav = [
-  { label: 'Work', href: '#work' },
+  { label: 'Projects', href: '#work' },
+  { label: 'Education', href: '#journey' },
   { label: 'About', href: '#about' },
-  { label: 'Journey', href: '#journey' },
   { label: 'Contact', href: '#contact' },
 ] as const;

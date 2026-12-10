@@ -3,14 +3,14 @@ import { journey } from '@data/journey';
 ---
 
 <section class="section" id="journey" aria-labelledby="journey-title">
-  <div class="container grid-12">
-    <h2 id="journey-title" class="section-title head">Journey</h2>
+  <div class="wrap grid">
+    <h2 id="journey-title" class="sec-head">Education and work</h2>
 
-    <ol class="list" role="list">
+    <ol class="sec-body rows" role="list">
       {journey.map((item) => (
-        <li class:list={['item', { current: item.current }]}>
-          <p class="meta period">{item.period}</p>
-          <div class="what">
+        <li class:list={['row', { current: item.current }]}>
+          <p class="period">{item.period}</p>
+          <div>
             <h3>{item.title}</h3>
             <p class="place">{item.place}</p>
           </div>
@@ -22,53 +22,49 @@ import { journey } from '@data/journey';
 </section>
 
 <style>
-  .head {
-    grid-column: 1 / span 4;
-    align-self: start;
-  }
-
-  .list {
-    grid-column: 5 / -1;
-    border-top: 1px solid var(--ink);
-  }
-
-  .item {
+  .row {
     display: grid;
-    grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: var(--space-6);
-    padding-block: var(--space-6);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 3fr);
+    gap: var(--gutter);
+    align-items: baseline;
+    padding-block: var(--s-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .row:last-child {
     border-bottom: 1px solid var(--line);
   }
 
   .period {
-    font-size: var(--text-sm);
-    line-height: 1.9;
+    color: var(--muted);
+    font-size: var(--t-small);
+    font-variant-numeric: tabular-nums;
   }
 
+  /* The current entry comes from the data (current: true) */
   .current .period {
     color: var(--accent);
+    font-weight: 500;
   }
 
   h3 {
-    font-size: var(--text-xl);
-    line-height: 1.25;
+    font-size: 22px;
   }
 
   .place {
-    margin-top: var(--space-1);
-    color: var(--ink-3);
-    font-size: var(--text-sm);
+    margin-top: var(--s-1);
+    color: var(--muted);
+    font-size: var(--t-small);
   }
 
   .detail {
     color: var(--ink-2);
-    font-size: var(--text-base);
   }
 
-  @media (max-width: 640px) {
-    .item {
+  @media (max-width: 639px) {
+    .row {
       grid-template-columns: 1fr;
-      gap: var(--space-2);
+      gap: var(--s-2);
     }
   }
 </style>
