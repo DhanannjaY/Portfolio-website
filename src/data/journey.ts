@@ -27,10 +27,4 @@ export const journey: Milestone[] = [
     place: 'Tribhuvan University',
     detail: 'Data structures, algorithms, databases and Java, alongside my own projects.',
   },
-  {
-    period: '2022',
-    title: 'First programs',
-    place: 'Personal projects',
-    detail: 'Wrote my first console applications in Python and C.',
-  },
 ];

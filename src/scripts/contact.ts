@@ -27,8 +27,26 @@ export function initContactForm() {
   const submitLabel = submit?.textContent ?? '';
   let lastSubmit = 0;
 
-  const setStatus = (text: string) => {
-    if (status) status.textContent = text;
+  const setStatus = (text: string, state: 'ok' | 'error' | '' = '') => {
+    if (!status) return;
+    status.textContent = text;
+    status.dataset.state = state;
+  };
+
+  // Failure: say so, and offer the same message as an email (EMAIL_ADDRESS from site.ts).
+  const showFallback = () => {
+    if (!status) return;
+    const email = form.dataset.email ?? '';
+    const data = new FormData(form);
+    const body = `${data.get('message') ?? ''}\n\n${data.get('name') ?? ''}`;
+    const href = `mailto:${email}?subject=${encodeURIComponent('Message from your portfolio')}&body=${encodeURIComponent(body)}`;
+    status.textContent = 'The message could not be sent. ';
+    const link = document.createElement('a');
+    link.className = 'link';
+    link.href = href;
+    link.textContent = 'Send it by email instead';
+    status.append(link);
+    status.dataset.state = 'error';
   };
 
   const showError = (field: Field, reason: string) => {
@@ -55,7 +73,7 @@ export function initContactForm() {
     });
     if (failed.length) {
       failed[0].focus();
-      setStatus(failed.length === 1 ? '1 field needs fixing.' : `${failed.length} fields need fixing.`);
+      setStatus(failed.length === 1 ? '1 field needs fixing.' : `${failed.length} fields need fixing.`, 'error');
       return;
     }
 
@@ -76,10 +94,10 @@ export function initContactForm() {
 
       form.reset();
       form.dataset.sent = '';
-      setStatus('Your message is sent.');
+      setStatus('Your message is sent.', 'ok');
     } catch {
       // A failure keeps everything typed.
-      setStatus('The message could not be sent. Email me directly instead.');
+      showFallback();
     } finally {
       window.clearTimeout(sending);
       if (submit) {
@@ -87,5 +105,33 @@ export function initContactForm() {
         submit.textContent = submitLabel;
       }
     }
+  });
+}
+
+/** Copy buttons: [data-copy] holds the text; the label reads "Copied" for two seconds. */
+export function initCopy() {
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const label = button.querySelector<HTMLElement>('[data-copy-label]');
+    const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+    const idle = label?.textContent ?? 'Copy';
+    let timer = 0;
+
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+      } catch {
+        // Clipboard access can be refused; the address stays on screen as a mail link.
+        return;
+      }
+      if (label) label.textContent = 'Copied';
+      if (status) status.textContent = 'Email address copied.';
+      button.dataset.copied = '';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (label) label.textContent = idle;
+        if (status) status.textContent = '';
+        delete button.dataset.copied;
+      }, 2000);
+    });
   });
 }

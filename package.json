@@ -11,11 +11,11 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/playfair-display": "^5.3.1",
     "astro": "^7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
     "typescript": "^6.0.3"
   }
 }

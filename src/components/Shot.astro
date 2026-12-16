@@ -1,0 +1,48 @@
+---
+/*
+  A real screenshot in a browser frame, from public/assets/img.
+  Each image has a 1440px file and a -720 copy for small screens.
+  A missing file shows a neutral frame that says "Add screenshot".
+*/
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  file?: string;
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { file, alt, sizes, eager = false, class: className } = Astro.props;
+const dir = join(process.cwd(), 'public', 'assets', 'img');
+const present = !!file && existsSync(join(dir, file));
+const small = file?.replace(/\.webp$/, '-720.webp');
+const hasSmall = present && !!small && existsSync(join(dir, small));
+const src = `/assets/img/${file}`;
+const srcset = hasSmall ? `/assets/img/${small} 720w, ${src} 1440w` : undefined;
+---
+
+<figure class:list={['shot', className]}>
+  <div class="shot__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  {
+    present ? (
+      <img
+        src={src}
+        srcset={srcset}
+        sizes={sizes}
+        width="1440"
+        height="900"
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        decoding="async"
+      />
+    ) : (
+      <div class="shot__empty" role="img" aria-label={`Screenshot to come: ${alt}`}>
+        Add screenshot
+      </div>
+    )
+  }
+</figure>

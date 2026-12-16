@@ -1,0 +1,134 @@
+---
+/*
+  One slow row of the skills from skills.ts. It pauses on hover and with the pause button;
+  under reduced motion it is a still, wrapping row. The second copy is hidden from screen readers.
+*/
+import { skills } from '@data/skills';
+
+const items = skills.flatMap((group) => group.items);
+---
+
+<div class="marquee" data-marquee>
+  <div class="marquee__view">
+    <ul role="list" class="marquee__row" aria-label="Skills">
+      {items.map((item) => <li class="chip">{item}</li>)}
+    </ul>
+    <ul role="list" class="marquee__row marquee__row--copy" aria-hidden="true">
+      {items.map((item) => <li class="chip">{item}</li>)}
+    </ul>
+  </div>
+  <button class="marquee__pause" type="button" data-marquee-pause aria-pressed="false">
+    <span class="visually-hidden">Pause the moving skills row</span>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg>
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((root) => {
+    const button = root.querySelector<HTMLButtonElement>('[data-marquee-pause]');
+    button?.addEventListener('click', () => {
+      const paused = root.toggleAttribute('data-paused');
+      button.setAttribute('aria-pressed', String(paused));
+    });
+
+    // Off screen, the row stops moving.
+    new IntersectionObserver(([entry]) => root.toggleAttribute('data-offscreen', !entry.isIntersecting)).observe(root);
+  });
+</script>
+
+<style>
+  .marquee {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+    margin-top: var(--s-8);
+  }
+
+  .marquee__view {
+    display: flex;
+    flex: 1;
+    gap: var(--s-1);
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  }
+
+  .marquee__row {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--s-1);
+    min-width: 100%;
+    justify-content: space-around;
+    animation: marquee 40s linear infinite;
+  }
+
+  .marquee .chip {
+    min-height: 36px;
+    padding: 0 16px;
+    background: var(--card);
+  }
+
+  .marquee:hover .marquee__row,
+  .marquee[data-offscreen] .marquee__row,
+  .marquee[data-paused] .marquee__row {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-100% - var(--s-1)));
+    }
+  }
+
+  .marquee__pause {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--ink-2);
+  }
+
+  .marquee__pause svg {
+    grid-area: 1 / 1;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .i-play,
+  .marquee[data-paused] .i-pause {
+    display: none;
+  }
+
+  .marquee[data-paused] .i-play {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__view {
+      display: block;
+      overflow: visible;
+      mask-image: none;
+    }
+
+    .marquee__row {
+      flex-wrap: wrap;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .marquee__row--copy,
+    .marquee__pause {
+      display: none;
+    }
+  }
+</style>

@@ -1,92 +1,253 @@
 ---
 /*
-  Hero: text on the left, the Expense Manager's main screen (drawn in CSS) on the right.
-  One entrance on load; none under reduced motion.
+  Hero: centred pitch, then the real Expense Manager dashboard in a large frame.
+  The h1 arrives word by word, once. When public/assets/img/hero-figma.webp exists,
+  the Figma frame overlaps the app's corner, tagged "Designed in Figma".
 */
-import ProjectVisual from '@components/ProjectVisual.astro';
-import { primaryAction, site } from '@data/site';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Marquee from '@components/Marquee.astro';
+import Shot from '@components/Shot.astro';
+import { primaryAction, site, status } from '@data/site';
+
+const hasFigma = existsSync(join(process.cwd(), 'public', 'assets', 'img', 'hero-figma.webp'));
+const words = 'I draw the screen, then write the server behind it.'.split(' ');
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="wrap grid split hero__grid">
-    <div class="split__text hero__text">
-      <p class="hero__notice t-small">BCA student at Tribhuvan University, 2023 to 2027</p>
-      <h1 id="hero-title">Web developer and UI designer in Nepal</h1>
-      <p class="hero__lead lead">
-        I design interfaces in Figma, then build the database, REST API and front end behind them with Django and
-        PostgreSQL.
-      </p>
-      <div class="btn-row hero__actions">
-        <a class="btn btn--primary" href={primaryAction.href}>{primaryAction.label}</a>
-        <a class="btn btn--secondary" href={site.resume} download>Download résumé</a>
-      </div>
+  <div class="wrap hero__inner">
+    <p class="hero__status small">{status}</p>
+
+    <h1 id="hero-title">
+      {words.map((word, i) => <><span class="word" style={`--i:${i}`}>{word}</span>{' '}{word.endsWith(',') && <br class="h1-br" />}</>)}
+    </h1>
+
+    <p class="hero__lead">
+      I'm Dhananjay Sah, a BCA student at Tribhuvan University in Nepal. I design interfaces in Figma and build
+      them with Django, REST APIs and PostgreSQL.
+    </p>
+
+    <div class="btn-row hero__actions">
+      <a class="btn btn--primary" href={primaryAction.href}>{primaryAction.label}</a>
+      <a class="btn btn--secondary" href={site.resume} download>Download résumé</a>
     </div>
 
-    <div class="split__media hero__media" aria-hidden="true">
-      <ProjectVisual kind="finance" large />
+    <div class="hero__stage">
+      <div class="hero__app">
+        <Shot
+          file="hero-app.webp"
+          alt="The Expense Manager dashboard running: spending figures, a 30-day cash outflow chart and spending by category."
+          sizes="(max-width: 1023px) 94vw, 960px"
+          eager
+        />
+        <p class="tag tag--build small">Built with Django</p>
+      </div>
+      {
+        hasFigma && (
+          <div class="hero__design">
+            <Shot
+              file="hero-figma.webp"
+              alt="The Expense Manager dashboard designed in Figma."
+              sizes="(max-width: 1023px) 50vw, 400px"
+              eager
+            />
+            <p class="tag tag--design small">Designed in Figma</p>
+          </div>
+        )
+      }
     </div>
+
+    <Marquee />
   </div>
 </section>
 
 <style>
-  .hero__grid {
-    min-height: calc(100svh - var(--padt) - var(--hpadb));
+  .hero {
+    padding-top: calc(var(--dock) + var(--s-12));
   }
 
-  .hero__notice {
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero__status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: var(--card);
     color: var(--ink-2);
-    line-height: 1;
+    box-shadow: var(--shadow);
   }
 
   h1 {
-    margin-top: var(--s-4);
+    max-width: 24ch;
+    margin-top: var(--s-3);
+  }
+
+  .word {
+    display: inline-block;
+  }
+
+  /* Wide screens break the headline after the comma; narrow ones wrap freely */
+  .h1-br {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .h1-br {
+      display: inline;
+    }
   }
 
   .hero__lead {
-    margin-top: var(--s-5);
+    max-width: 52ch;
+    margin-top: var(--s-3);
     color: var(--ink-2);
+    font-size: var(--t-18);
   }
 
   .hero__actions {
-    margin-top: var(--s-6);
+    justify-content: center;
+    margin-top: var(--s-4);
   }
 
-  /* Small laptops: the text takes six columns so the heading keeps whole phrases */
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    .hero__text {
-      grid-column: 1 / span 6;
-    }
+  .hero__inner :global(.marquee) {
+    width: 100%;
   }
 
-  @media (max-width: 1023px) {
-    .hero__grid {
-      grid-template-rows: auto minmax(0, 1fr);
-    }
-
-    .hero__text {
-      max-width: 640px;
-    }
+  .hero__stage {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    margin-top: var(--s-8);
   }
 
+  .hero__app,
+  .hero__design {
+    position: relative;
+  }
+
+  .hero__stage :global(.shot) {
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-float);
+  }
+
+  .hero__design {
+    position: absolute;
+    left: -4%;
+    bottom: -8%;
+    width: 42%;
+  }
+
+  .tag {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: var(--card);
+    color: var(--ink);
+    font-weight: 500;
+    box-shadow: var(--shadow-float);
+    white-space: nowrap;
+  }
+
+  .tag--build {
+    top: -16px;
+    right: var(--s-3);
+  }
+
+  .tag--design {
+    top: -16px;
+    left: var(--s-3);
+  }
+
+  /* The entrance, once: words spring in, then the pitch, then the frame scales up */
   @media (prefers-reduced-motion: no-preference) {
-    .hero__text > * {
-      animation: rise 520ms var(--m-ease-enter) both;
+    .word {
+      animation: word-in 700ms var(--spring) both;
+      animation-delay: calc(var(--i) * 45ms);
     }
 
-    .hero__text > :nth-child(2) { animation-delay: 60ms; }
-    .hero__text > :nth-child(3) { animation-delay: 120ms; }
-    .hero__text > :nth-child(4) { animation-delay: 180ms; }
-
-    .hero__media {
-      animation: settle 800ms var(--m-ease-enter) both;
+    .hero__status,
+    .hero__lead,
+    .hero__actions {
+      animation: rise-in 700ms var(--ease-out) both;
     }
 
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(12px); }
+    .hero__lead {
+      animation-delay: 350ms;
     }
 
-    @keyframes settle {
-      from { opacity: 0; transform: scale(0.98); }
+    .hero__actions {
+      animation-delay: 420ms;
+    }
+
+    .hero__app {
+      animation: stage-in 800ms var(--ease-out) 450ms both;
+    }
+
+    .hero__design {
+      animation: rise-in 700ms var(--spring) 800ms both;
+    }
+
+    .tag {
+      animation: tag-in 600ms var(--spring) 950ms both;
+    }
+  }
+
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(0.35em);
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes stage-in {
+    from {
+      opacity: 0;
+      transform: translateY(32px) scale(0.96);
+    }
+  }
+
+  @keyframes tag-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .hero {
+      padding-top: calc(var(--dock) + var(--s-8));
+    }
+
+    .hero__stage {
+      margin-top: var(--s-6);
+    }
+
+    .hero__stage :global(.shot) {
+      border-radius: var(--r-inner);
+    }
+
+    .tag--build {
+      right: var(--s-2);
     }
   }
 </style>

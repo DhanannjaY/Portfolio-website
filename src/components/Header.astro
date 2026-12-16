@@ -1,56 +1,57 @@
 ---
 /*
-  Fixed header: section links on the left, the name in the middle, the theme toggle and main action on the right.
+  A floating dock: one pill fixed at the top centre with the logo, the section links and the theme toggle.
+  A soft pill slides under the link of the section on screen. Under 720px the links move into
+  a full-screen menu (a native <dialog>: Escape and any link close it).
 */
 import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { nav, primaryAction, site } from '@data/site';
+import { caseStudy } from '@data/caseStudy';
+import { contactLink, nav, site } from '@data/site';
+
+// The case study link appears once its section is on the page.
+const hasCase = caseStudy.problem.trim() !== '' || import.meta.env.DEV;
+const links = [...nav.filter((l) => l.href !== '#case-study' || hasCase), contactLink];
 ---
 
-<header class="nav nav--split" data-site-header>
-  <div class="wrap nav__inner">
-    <a class="skip-link" href="#main">Skip to content</a>
+<header class="dock" data-site-header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="nav__words" aria-label="Main">
-      <ul role="list">
-        {nav.map((item) => <li><a class="m-link" href={item.href}>{item.label}</a></li>)}
+  <div class="dock__pill">
+    <a class="dock__logo" href="#top" aria-label={`${site.name}, back to top`}>
+      <Logo size={32} />
+      <span class="dock__name">{site.name}</span>
+    </a>
+
+    <nav class="dock__nav" aria-label="Main">
+      <ul role="list" data-dock-links>
+        {links.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
     </nav>
 
-    <a class="nav__logo" href="#top">
-      <Logo size={32} />
-      <span>{site.name}</span>
-    </a>
+    <ThemeToggle />
 
-    <div class="nav__end">
-      <ThemeToggle />
-      <a class="btn btn--primary nav__action" href={primaryAction.href}>{primaryAction.label}</a>
-      <button class="nav__toggle" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu">
-        <span class="visually-hidden">Open menu</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
-      </button>
-    </div>
+    <button class="dock__menu" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu">
+      <span class="visually-hidden">Open menu</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
+    </button>
   </div>
 
   <dialog class="menu" id="mobile-menu" data-menu aria-label="Menu">
-    <div class="wrap menu__head">
-      <span class="nav__logo">
+    <div class="menu__head">
+      <span class="dock__logo">
         <Logo size={32} />
         <span>{site.name}</span>
       </span>
-      <button class="nav__toggle menu__close" type="button" data-menu-close>
+      <button class="dock__menu menu__close" type="button" data-menu-close>
         <span class="visually-hidden">Close menu</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
       </button>
     </div>
-    <nav class="wrap" aria-label="Mobile">
+    <nav aria-label="Mobile">
       <ul role="list" class="menu__links">
-        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {links.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
-      <div class="menu__foot">
-        <div class="menu__theme"><span>Theme</span><ThemeToggle /></div>
-        <a class="btn btn--primary" href={primaryAction.href}>{primaryAction.label}</a>
-      </div>
     </nav>
   </dialog>
 </header>
@@ -61,33 +62,44 @@ import { nav, primaryAction, site } from '@data/site';
 </script>
 
 <style>
-  .nav {
+  .dock {
     position: fixed;
-    inset: 0 0 auto;
+    inset: var(--s-2) 0 auto;
     z-index: 10;
-    height: var(--nav);
-    border-bottom: 1px solid var(--line);
-    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    padding-inline: var(--gut);
+    pointer-events: none;
   }
 
-  .nav__inner {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+  .dock__pill {
+    display: flex;
     align-items: center;
-    height: 100%;
+    gap: var(--s-1);
+    height: var(--dock);
+    padding: 0 6px 0 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: var(--card);
+    box-shadow: var(--shadow-float);
+    pointer-events: auto;
   }
 
   .skip-link {
     position: absolute;
-    top: 50%;
-    left: 0;
+    top: 0;
+    left: var(--gut);
     z-index: 2;
-    padding: var(--s-2) var(--s-4);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s-2);
+    border-radius: var(--r-pill);
     background: var(--ink);
     color: var(--bg);
-    font-size: var(--t-small);
+    font-size: var(--t-14);
     font-weight: 500;
-    transform: translateY(-50%);
+    pointer-events: auto;
     clip-path: inset(50%);
   }
 
@@ -95,51 +107,70 @@ import { nav, primaryAction, site } from '@data/site';
     clip-path: none;
   }
 
-  .nav__words ul {
-    display: flex;
-    gap: var(--s-6);
+  .dock__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding-right: var(--s-1);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 
-  .nav__words a {
+  .dock__nav ul {
+    position: relative;
+    display: flex;
+  }
+
+  /* The sliding pill: placed by header.ts under the current section's link */
+  .dock__nav ul::before {
+    content: '';
+    position: absolute;
+    inset: 4px auto 4px 0;
+    width: var(--pill-w, 0);
+    border-radius: var(--r-pill);
+    background: var(--fill);
+    opacity: var(--pill-on, 0);
+    transform: translateX(var(--pill-x, 0));
+    transition: transform var(--m-spring) var(--spring), width var(--m-spring) var(--spring),
+      opacity var(--m-fast) var(--ease-out);
+  }
+
+  .dock__nav a {
+    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--r-pill);
     color: var(--ink-2);
     font-size: 15px;
     font-weight: 500;
-    white-space: nowrap;
+    transition: color var(--m-fast) var(--ease-out), transform var(--m-spring) var(--spring);
   }
 
-  .nav__logo {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-3);
-    min-height: 44px;
-    font-family: var(--font-serif);
-    font-size: 20px;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
+  .dock__nav a:hover {
+    color: var(--ink);
+    transform: translateY(-2px);
   }
 
-  .nav__end {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: var(--s-3);
+  .dock__nav a[aria-current='true'] {
+    color: var(--ink);
   }
 
-  .nav__toggle {
+  .dock__menu {
     display: none;
     place-items: center;
     width: 44px;
     height: 44px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--r-btn);
+    border: 0;
+    border-radius: 50%;
     background: transparent;
     color: var(--ink);
   }
 
-  .nav__toggle svg {
+  .dock__menu svg {
     width: 20px;
     height: 20px;
     fill: none;
@@ -148,7 +179,6 @@ import { nav, primaryAction, site } from '@data/site';
     stroke-linecap: round;
   }
 
-  /* The sheet */
   :global(html:has(.menu[open])) {
     overflow: hidden;
   }
@@ -159,93 +189,81 @@ import { nav, primaryAction, site } from '@data/site';
     height: 100dvh;
     max-height: none;
     margin: 0;
-    padding: 0 0 var(--s-6);
+    padding: var(--s-2) var(--gut);
     border: 0;
     background: var(--bg);
     color: var(--ink);
-  }
-
-  .menu[open] {
-    display: flex;
-    flex-direction: column;
-    animation: menu-in 200ms var(--ease);
-  }
-
-  .menu > nav {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-  }
-
-  .menu::backdrop {
-    background: rgb(10 10 10 / 0.4);
-  }
-
-  @keyframes menu-in {
-    from { opacity: 0; transform: translateY(-6px); }
   }
 
   .menu__head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: var(--nav);
-    border-bottom: 1px solid var(--line);
+    height: var(--dock);
+    padding: 0 6px 0 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: var(--card);
   }
 
   .menu__close {
     display: grid;
   }
 
+  .menu__links {
+    margin-top: var(--s-3);
+  }
+
   .menu__links a {
     display: flex;
     align-items: center;
-    min-height: 56px;
+    min-height: 64px;
     border-bottom: 1px solid var(--line);
-    font-family: var(--font-serif);
-    font-size: 24px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
   }
 
-  .menu__foot {
-    display: grid;
-    margin-top: auto;
-  }
-
-  /* Below 1180px the words move into the menu; the primary button stays beside the menu button */
-  @media (max-width: 1179px) {
-    .nav__inner {
-      grid-template-columns: auto 1fr;
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] .menu__links li {
+      animation: menu-item 500ms var(--spring) both;
+      animation-delay: calc(var(--i, 0) * 50ms);
     }
 
-    .nav__words {
+    .menu__links li:nth-child(2) { --i: 1; }
+    .menu__links li:nth-child(3) { --i: 2; }
+    .menu__links li:nth-child(4) { --i: 3; }
+  }
+
+  @keyframes menu-item {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @media (max-width: 719px) {
+    .dock__pill {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .dock__logo {
+      margin-right: auto;
+    }
+
+    .dock__nav {
       display: none;
     }
 
-    .nav__end {
-      grid-column: 2;
-    }
-
-    .nav__toggle {
+    .dock__menu {
       display: grid;
     }
   }
 
-  .menu__theme {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--s-4);
-    color: var(--ink-2);
-  }
-
-  @media (max-width: 639px) {
-    .nav__action,
-    .nav__end > :global(.theme-toggle) {
+  @media (min-width: 720px) and (max-width: 899px) {
+    .dock__name {
       display: none;
-    }
-
-    .nav__logo {
-      font-size: 18px;
     }
   }
 </style>

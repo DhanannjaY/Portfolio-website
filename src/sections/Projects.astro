@@ -1,127 +1,226 @@
 ---
 /*
-  Projects, on the page's one dark band. Each item links to its repository;
-  the whole item is the link target (the h3's link stretches over it).
+  Projects: fluid tabs with a sliding pill. "Featured" holds three cards of the same size in one row
+  (screenshot, name, what it does, stack, links). "More" is a compact list.
+  Every link reads the same: "Source", plus "Live demo" when a URL exists.
 */
-import ProjectVisual from '@components/ProjectVisual.astro';
+import Shot from '@components/Shot.astro';
 import { projects } from '@data/projects';
 import { site } from '@data/site';
+
+const featured = projects.filter((p) => p.tier !== 'list');
+const rest = projects.filter((p) => p.tier === 'list');
 ---
 
-<section class="section ground-inverse" id="work" aria-labelledby="work-title">
-  <div class="wrap">
-    <div class="head">
+<section class="projects" id="work" aria-labelledby="work-title">
+  <div class="wrap" data-tabs>
+    <div class="sec-head" data-reveal>
       <h2 id="work-title">Projects</h2>
-      <a class="link" href={site.social.github.href} target="_blank" rel="noopener">All repositories on GitHub ↗</a>
+      <div class="tabs" role="tablist" aria-label="Project groups">
+        <button class="tab" role="tab" type="button" id="tab-featured" aria-controls="panel-featured" aria-selected="true">Featured</button>
+        <button class="tab" role="tab" type="button" id="tab-more" aria-controls="panel-more" aria-selected="false" tabindex="-1">More</button>
+      </div>
     </div>
 
-    <ul class="list" role="list">
-      {projects.map((project) => (
-        <li class="project">
-          <div class="visual" aria-hidden="true">
-            <ProjectVisual kind={project.visual} />
-          </div>
-          <h3>
-            <a href={project.repo} target="_blank" rel="noopener">
-              {project.name}<span class="visually-hidden"> (source code on GitHub, opens in a new tab)</span>
-            </a>
-          </h3>
-          <p class="summary">{project.summary}</p>
-          <p class="stack">{project.stack.join(', ')}</p>
-        </li>
-      ))}
-    </ul>
+    <div class="panel" id="panel-featured" role="tabpanel" aria-labelledby="tab-featured">
+      <div class="cards">
+        {
+          featured.map((p, i) => (
+            <article class="pcard" aria-labelledby={`p-${i}`} data-reveal style={`--reveal-delay:${i * 80}ms`}>
+              <Shot
+                file={p.image?.file}
+                alt={p.image?.alt ?? p.name}
+                sizes="(max-width: 959px) 94vw, 362px"
+                class="pcard__shot"
+              />
+              <div class="pcard__info">
+                <h3 id={`p-${i}`}>{p.name}</h3>
+                <p class="pcard__summary">{p.summary}</p>
+                <ul role="list" class="chips" aria-label="Stack">
+                  {p.stack.map((s) => <li class="chip">{s}</li>)}
+                </ul>
+                <div class="pcard__acts">
+                  {p.demo && <a class="act link" href={p.demo} target="_blank" rel="noopener">Live demo<span class="visually-hidden">: {p.name}</span></a>}
+                  <a class="act link" href={p.repo} target="_blank" rel="noopener">Source<span class="visually-hidden">: {p.name}</span></a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="panel" id="panel-more" role="tabpanel" aria-labelledby="tab-more" hidden>
+      <ul role="list" class="card more">
+        {
+          rest.map((p) => (
+            <li>
+              <div>
+                <h3 class="more__name">{p.name}</h3>
+                <p class="more__text">{p.summary} {p.stack.join(', ')}.</p>
+              </div>
+              <a class="act link" href={p.repo} target="_blank" rel="noopener">Source<span class="visually-hidden">: {p.name}</span></a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <p class="projects__all"><a class="act link" href={site.social.github.href} target="_blank" rel="noopener">All repositories on GitHub ↗</a></p>
   </div>
 </section>
 
+<script>
+  import { initTabs } from '@scripts/tabs';
+  initTabs();
+</script>
+
 <style>
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--s-3) var(--s-6);
-  }
-
-  .head .link {
-    color: var(--ink-2);
-  }
-
-  .list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-8) var(--gutter);
-    margin-top: var(--s-7);
-  }
-
-  .project {
+  /* Fluid tabs */
+  .tabs {
     position: relative;
+    display: inline-flex;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: var(--fill);
   }
 
-  .visual {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: var(--r-md);
-  }
-
-  .visual :global(.stage) {
-    height: 100%;
-    border-radius: 0;
-  }
-
-  h3 {
-    margin-top: var(--s-5);
-  }
-
-  /* The name's link covers the whole item */
-  h3 a::after {
+  .tabs::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: 4px auto 4px 0;
+    width: var(--pill-w, 0);
+    border-radius: var(--r-pill);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    transform: translateX(var(--pill-x, 0));
+    transition: transform var(--m-spring) var(--spring), width var(--m-spring) var(--spring);
   }
 
-  h3 a {
-    transition: color var(--m-out) var(--ease);
-  }
-
-  .project:hover h3 a,
-  h3 a:focus-visible {
-    color: var(--accent);
-    transition-duration: var(--m-in);
-  }
-
-  h3 a:focus-visible {
-    outline: none;
-  }
-
-  .project:has(a:focus-visible) {
-    outline: 2px solid var(--focus);
-    outline-offset: 8px;
-    border-radius: var(--r-sm);
-  }
-
-  .summary {
-    margin-top: var(--s-2);
-    color: var(--ink-2);
-  }
-
-  .stack {
-    margin-top: var(--s-3);
+  .tab {
+    position: relative;
+    min-height: 44px;
+    padding: 0 var(--s-3);
+    border: 0;
+    border-radius: var(--r-pill);
+    background: none;
     color: var(--muted);
-    font-size: var(--t-label);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color var(--m-fast) var(--ease-out);
   }
 
-  @media (max-width: 1023px) {
-    .list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  .tab[aria-selected='true'] {
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .panel:not([hidden]) {
+      animation: panel-in 400ms var(--ease-out);
     }
   }
 
-  @media (max-width: 639px) {
-    .list {
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  /* Three cards, one size */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .pcard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    transition: border-color var(--m-fast) var(--ease-out);
+  }
+
+  .pcard:hover,
+  .pcard:focus-within {
+    border-color: var(--line-strong);
+  }
+
+  .pcard :global(.pcard__shot) {
+    flex-shrink: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+
+  .pcard :global(.pcard__shot img) {
+    transition: transform 700ms var(--ease-out);
+  }
+
+  .pcard:hover :global(.pcard__shot img) {
+    transform: scale(1.03);
+  }
+
+  .pcard__info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-2);
+    padding: var(--s-3);
+  }
+
+  .pcard__summary {
+    color: var(--ink-2);
+  }
+
+  /* Links sit on the card's bottom edge, so all three line up */
+  .pcard__acts {
+    display: flex;
+    gap: var(--s-3);
+    margin-top: auto;
+  }
+
+  /* More */
+  .more {
+    padding-block: var(--s-1);
+  }
+
+  .more li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    padding: var(--s-2) 0;
+  }
+
+  .more li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .more__name {
+    font-size: var(--t-18);
+    letter-spacing: -0.01em;
+  }
+
+  .more__text {
+    margin-top: 4px;
+    color: var(--ink-2);
+  }
+
+  .projects__all {
+    margin-top: var(--s-2);
+  }
+
+  @media (max-width: 959px) {
+    .cards {
       grid-template-columns: 1fr;
-      gap: var(--s-7);
-      margin-top: var(--s-6);
+      max-width: 560px;
     }
   }
 </style>

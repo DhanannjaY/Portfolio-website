@@ -1,0 +1,121 @@
+---
+/*
+  Case study: the 2026 UI/UX internship, full width.
+  The text lives in src/data/caseStudy.ts (CASE_STUDY_COPY). Until `problem` is filled in,
+  the live site leaves this section out and `npm run dev` shows a dashed placeholder.
+*/
+import Shot from '@components/Shot.astro';
+import { caseStudy } from '@data/caseStudy';
+
+const ready = caseStudy.problem.trim() !== '';
+const show = ready || import.meta.env.DEV;
+---
+
+{
+  show && (
+    <section class="case" id="case-study" aria-labelledby="case-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal><h2 id="case-title">Case study</h2></div>
+        {ready ? (
+          <article class="card case__tile" data-reveal>
+            <div class="case__head">
+              <h3>{caseStudy.title}</h3>
+              <ul role="list" class="chips" aria-label="Role and tools">
+                <li class="chip">{caseStudy.role}</li>
+                {caseStudy.tools.map((t) => <li class="chip">{t}</li>)}
+              </ul>
+            </div>
+            <div class="case__body">
+              <div>
+                <h4>Problem</h4>
+                <p>{caseStudy.problem}</p>
+              </div>
+              {caseStudy.process.length > 0 && (
+                <div>
+                  <h4>Process</h4>
+                  <ol class="case__steps">
+                    {caseStudy.process.map((step) => <li>{step}</li>)}
+                  </ol>
+                </div>
+              )}
+              {caseStudy.result && (
+                <div>
+                  <h4>Result</h4>
+                  <p>{caseStudy.result}</p>
+                </div>
+              )}
+            </div>
+            {caseStudy.images.length > 0 && (
+              <div class="case__shots">
+                {caseStudy.images.map((img) => <Shot file={img.file} alt={img.alt} sizes="(max-width: 1023px) 92vw, 600px" />)}
+              </div>
+            )}
+          </article>
+        ) : (
+          <div class="card case__slot">
+            <p>
+              <code>CASE_STUDY_COPY</code>: fill in <code>src/data/caseStudy.ts</code> to show the internship case
+              study. This note only appears in development.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .case__tile {
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .case__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2);
+  }
+
+  .case__body {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-5);
+  }
+
+  h4 {
+    margin-bottom: var(--s-1);
+    font-size: var(--t-16);
+    font-weight: 600;
+  }
+
+  .case__body p,
+  .case__steps {
+    color: var(--ink-2);
+  }
+
+  .case__steps {
+    display: grid;
+    gap: var(--s-1);
+    padding-left: 1.2em;
+  }
+
+  .case__shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--gap);
+  }
+
+  .case__slot {
+    border-style: dashed;
+    box-shadow: none;
+    color: var(--muted);
+  }
+
+  @media (max-width: 1023px) {
+    .case__body {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

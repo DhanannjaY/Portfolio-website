@@ -4,8 +4,8 @@ import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import Hero from '@sections/Hero.astro';
 import Projects from '@sections/Projects.astro';
+import CaseStudy from '@sections/CaseStudy.astro';
 import About from '@sections/About.astro';
-import Journey from '@sections/Journey.astro';
 ---
 
 <BaseLayout>
@@ -13,8 +13,13 @@ import Journey from '@sections/Journey.astro';
   <main id="main">
     <Hero />
     <Projects />
-    <Journey />
+    <CaseStudy />
     <About />
   </main>
   <Footer />
 </BaseLayout>
+
+<script>
+  import { initReveal } from '@scripts/reveal';
+  initReveal();
+</script>

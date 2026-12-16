@@ -1,130 +1,97 @@
 /*
-  Design tokens.
-  Palette from the original site: cream, ink, crimson, navy and stone.
-  Accents are solid fills; there are no gradients or glows.
+  Design tokens, after Watermelon UI: light first, zinc greys, white cards with soft borders,
+  large radii, one small shadow and spring-like motion. Crimson is the one accent
+  (buttons, links, focus). No gradients, glows or noise.
 */
 :root {
   color-scheme: light;
 
-  /* Neutrals */
-  --bg: #f2ede4;          /* cream */
-  --bg-alt: #e8e0d4;      /* cream 2 */
-  --surface: #faf7f1;
-  --ink: #0a0a0a;
-  --ink-2: #3a3631;
-  --ink-3: #635b50;       /* stone, darkened for 5:1 text contrast */
-  --stone: #8c8070;       /* decorative only */
-  --line: #d4c9b8;
-  --line-strong: #a89c88;
+  --bg: #fafafa;
+  --card: #ffffff;
+  --fill: #f4f4f5;
+  --line: #e5e5e9;
+  --line-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-2: #52525b;
+  --muted: #66666e;
 
-  /* Accents */
-  --accent: #c1121f;      /* crimson */
-  --accent-hover: #9b0e18;
-  --accent-tint: #f6dedb;
-  --navy: #1b2a4a;
-  --navy-2: #243660;
+  --accent: #c1121f;
+  --accent-hover: #a50f1a;
   --on-accent: #ffffff;
   --focus: #c1121f;
 
-  /* Illustration stages: fixed in both themes */
-  --stage-navy: #1b2a4a;
-  --stage-crimson: #9b0e18;
-  --stage-charcoal: #2a2a2a;
-  --stage-ink: #0a0a0a;
-  --stage-navy-2: #243660;
-  --stage-stone: #5c5246;
-  --mock-bg: #faf7f1;
-  --mock-line: #e2d9cb;
-  --mock-ink: #cbbfae;
+  --shadow: 0 1px 2px rgb(24 24 27 / 0.05);
+  --shadow-float: 0 1px 2px rgb(24 24 27 / 0.06), 0 8px 24px -8px rgb(24 24 27 / 0.12);
 
-  /* Type */
-  --font-serif: 'Playfair Display Variable', 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: var(--font-sans);  /* no third family: metadata uses the text face */
+  --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Type scale (1440 / 390): h1 72/40, h2 48/30, h3 28/24, lead 20/18, body 16, small 14, label 13 */
-  --t-h1: clamp(40px, 3.05vw + 28px, 72px);
-  --t-h2: clamp(30px, 1.71vw + 23.3px, 48px);
-  --t-h3: clamp(22px, 0.6vw + 19.4px, 28px);
-  --t-lead: clamp(18px, 0.2vw + 17px, 20px);
-  --t-body: 16px;
-  --t-small: 14px;
-  --t-label: 13px;
-  --display-weight: 400;
+  /* Scale 14 / 16 / 18 / 24 / 40 / 72 */
+  --t-14: 14px;
+  --t-16: 16px;
+  --t-18: 18px;
+  --t-24: 24px;
+  --t-40: clamp(30px, 1.6vw + 22px, 40px);
+  --t-72: clamp(40px, 4.4vw + 22px, 72px);
 
-  /* Space scale 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 */
-  --s-1: 4px;
-  --s-2: 8px;
-  --s-3: 12px;
-  --s-4: 16px;
-  --s-5: 24px;
-  --s-6: 32px;
-  --s-7: 48px;
+  /* 8px grid */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 40px;
+  --s-6: 48px;
   --s-8: 64px;
-  --s-9: 96px;
-  --s-10: 128px;
+  --s-12: 96px;
 
-  /* Rhythm: each section is at least one screen */
-  --nav: 72px;
-  --padt: 120px;   /* the header plus 48: every h2 and the h1 sit here */
-  --padb: 72px;
-  --section-y: clamp(80px, 4vw + 48px, 128px);
-  --hpadb: 64px;
-  --gut: 80px;     /* the wrap's side margin: 1280 wide */
-  --gutter: 24px;  /* the grid gap */
+  --gut: 32px;
+  --gap: 16px;
+  --section-y: 120px;
+  --card-pad: 32px;
+  --dock: 56px;
 
-  /* Shape: block buttons, soft frames */
-  --r-btn: 2px;
-  --btn-h: 48px;
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 20px;
+  --r-card: 24px;
+  --r-inner: 16px;
+  --r-pill: 999px;
 
-  /* Motion: hover in 150ms, out 120ms, press 90ms */
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
-  --m-in: 150ms;
-  --m-out: 120ms;
-  --m-press: 90ms;
-
-  --muted: var(--ink-3);
-}
-
-@media (min-width: 640px) and (max-width: 1023px) {
-  :root {
-    --gut: 48px;
-  }
-}
-
-@media (max-width: 639px) {
-  :root {
-    --nav: 56px;
-    --padt: 96px;
-    --padb: 48px;
-    --hpadb: 24px;
-    --gut: 24px;
-    --gutter: 12px;
-  }
+  /* A spring that overshoots a little, and a soft ease-out */
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-fast: 200ms;
+  --m-spring: 500ms;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #0e0e0e;
-  --bg-alt: #161616;
-  --surface: #1a1a1a;
-  --ink: #f0ebe0;
-  --ink-2: #c0b8ac;
-  --ink-3: #998f82;
-  --stone: #706860;
-  --line: #2c2c2c;
-  --line-strong: #4a4a4a;
+  --bg: #09090b;
+  --card: #18181b;
+  --fill: #27272a;
+  --line: #27272a;
+  --line-strong: #3f3f46;
+  --ink: #fafafa;
+  --ink-2: #d4d4d8;
+  --muted: #a1a1aa;
 
-  --accent: #ef4444;
-  --accent-hover: #f87171;
-  --accent-tint: #2a1414;
-  --navy: #7090d0;
-  --navy-2: #5878b8;
-  --on-accent: #0e0e0e;
-  --focus: #f87171;
+  --accent: #f0524f;
+  --accent-hover: #f47573;
+  --on-accent: #09090b;
+  --focus: #f47573;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --section-y: 96px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --gut: 16px;
+    --gap: 12px;
+    --section-y: 72px;
+    --card-pad: 24px;
+  }
 }

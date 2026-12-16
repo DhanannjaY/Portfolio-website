@@ -21,14 +21,14 @@
     width: 44px;
     height: 44px;
     border: 0;
-    border-radius: var(--r-btn);
+    border-radius: 50%;
     background: transparent;
     color: var(--ink-2);
-    transition: background-color var(--m-in) var(--ease), color var(--m-in) var(--ease);
+    transition: background-color var(--m-fast) var(--ease-out), color var(--m-fast) var(--ease-out);
   }
 
   .theme-toggle:hover {
-    background: var(--bg-alt);
+    background: var(--fill);
     color: var(--ink);
   }
 
@@ -41,6 +41,11 @@
     stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
+    transition: transform var(--m-spring) var(--spring);
+  }
+
+  .theme-toggle:active svg {
+    transform: rotate(40deg) scale(0.85);
   }
 
   /* Show the icon for the theme you would switch to */

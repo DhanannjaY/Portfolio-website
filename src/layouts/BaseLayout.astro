@@ -1,7 +1,6 @@
 ---
-// Two families (Playfair Display for headings, Geist for text), Latin-only variable fonts, self-hosted.
+// One family: Geist, a Latin-only variable font, self-hosted.
 import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
-import playfair from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
 import '@styles/global.css';
 import { site } from '@data/site';
 
@@ -13,13 +12,7 @@ interface Props {
 const { title = site.title, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 
-const face = (family: string, src: string, weight: string, style = 'normal') =>
-  `@font-face{font-family:'${family}';font-style:${style};font-display:swap;font-weight:${weight};src:url(${src}) format('woff2-variations');}`;
-
-const fontFaces = [
-  face('Geist Variable', geist, '100 900'),
-  face('Playfair Display Variable', playfair, '400 900'),
-].join('');
+const fontFace = `@font-face{font-family:'Geist Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${geist}) format('woff2-variations');}`;
 ---
 
 <!doctype html>
@@ -31,19 +24,18 @@ const fontFaces = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
 
-    <meta name="theme-color" content="#f2ede4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
 
-    <!-- The hero needs these two faces first -->
-    <link rel="preload" href={playfair} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
-    <style is:inline set:html={fontFaces}></style>
+    <style is:inline set:html={fontFace}></style>
 
-    <!-- Set the theme before first paint to avoid a flash -->
+    <!-- Set the theme before first paint: the visitor's choice, else their system setting, else light.
+         The "js" class lets scroll-in reveals hide content only when scripts run. -->
     <script is:inline>
       (function () {
         var theme;
@@ -52,6 +44,7 @@ const fontFaces = [
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.add('js');
       })();
     </script>
   </head>
